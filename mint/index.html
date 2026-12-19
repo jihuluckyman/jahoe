@@ -7,7 +7,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap');
 :root{--ink:#27213b;--muted:#817b96;--pink:#ff6e9d;--violet:#9867ff;--blue:#58c8f5;--gold:#ffd36b;--paper:#fffaf2;--line:#eee5dc;--shadow:0 18px 50px #27173a24}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'Gowun Dodum',sans-serif;background:radial-gradient(ellipse at 18% 8%,#ffe2cb 0,transparent 30%),radial-gradient(ellipse at 90% 90%,#d9d7ff 0,transparent 34%),#f7f1eb;min-height:100vh}
+*{box-sizing:border-box}html{min-width:320px;background:#f7f1eb}body{margin:0;color:var(--ink);font-family:'Gowun Dodum',sans-serif;background:radial-gradient(ellipse at 18% 8%,#ffe2cb 0,transparent 30%),radial-gradient(ellipse at 90% 90%,#d9d7ff 0,transparent 34%),#f7f1eb;min-height:100vh;overflow-x:hidden;touch-action:manipulation}
 button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;transition:transform .15s,filter .15s}button:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-2px)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.5;cursor:not-allowed}
 .top{height:68px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between}.brand{font:28px Jua;color:#39284e;letter-spacing:-1px}.brand span{color:#fa6798}.topright{display:flex;gap:10px;align-items:center}.pill{background:#fff;border:1px solid #eee5dc;border-radius:99px;padding:8px 13px;font-size:13px;color:#625b70}
 main{max-width:1240px;margin:24px auto 60px;padding:0 20px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}.panel{background:#fffdf9ed;border:1px solid #fff;border-radius:27px;box-shadow:var(--shadow);overflow:hidden}.intro{padding:36px;position:relative;min-height:355px;background:linear-gradient(135deg,#fffaf2,#fff0f3)}.eyebrow{display:inline-block;background:#ffe2eb;color:#c44877;border-radius:20px;padding:7px 13px;font-size:12px;font-weight:bold}.intro h1{font:clamp(42px,6vw,68px)/1.05 Jua;margin:22px 0 12px;letter-spacing:-2px}.intro h1 em{font-style:normal;color:#f36b99}.intro p{color:#776e80;line-height:1.8;margin:0;max-width:460px}.namebox{margin-top:18px;max-width:430px;font-size:12px;line-height:1.7;color:#8a6b78;background:#fff;border:1px dashed #f3b9cc;border-radius:14px;padding:10px 13px}.namebox b{color:#e0457c}.mascot{position:absolute;right:26px;bottom:22px;width:150px;height:150px;border-radius:42% 48% 38% 42%;background:linear-gradient(145deg,#ff8cae,#f14e7d);box-shadow:inset -12px -12px 0 #d93d6d33,0 14px 28px #ed689744;display:grid;place-items:center;transform:rotate(7deg)}.mascot:before{content:'✦';font-size:94px;color:#fff4dc;text-shadow:3px 5px #c83d6d;transform:rotate(-7deg)}.mascot:after{content:'DRAW!';position:absolute;bottom:12px;background:#fff5df;color:#a74767;border-radius:20px;padding:4px 12px;font:13px Jua}
@@ -17,7 +17,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 28px;display:flex;justify-c
 #game{display:none}.gamehead{padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.gamehead strong{font:22px Jua}.roomtag{background:#f1ecff;color:#7756c7;padding:7px 12px;border-radius:20px;font-weight:bold}.headbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.smallbtn{background:#f2eff6;color:#665c78;padding:9px 13px;border-radius:10px;font-size:13px}.smallbtn.danger{background:#ffe9ee;color:#c4486d}
 .gamegrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:18px}.board{min-width:0}.sidecol{display:flex;flex-direction:column;gap:12px;min-width:0}
 .statusbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.turn{font:18px Jua}.timer{background:#fff0d5;color:#ad7023;padding:7px 13px;border-radius:20px;font-weight:bold;white-space:nowrap}.timer.low{background:#ffdede;color:#c23a3a}.word{background:#fff3f7;color:#c44877;padding:8px 14px;border-radius:12px;font-weight:bold}.modebadge{background:#efe8ff;color:#6a47bd;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}.modenote{font-size:12px;color:#8a7f98;margin:0 0 10px;min-height:16px}
-.canvaswrap{background:#fff;border:2px solid #eee5dc;border-radius:19px;padding:9px;position:relative}.canvaswrap canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:none;border-radius:12px;background:#fff;cursor:crosshair}
+.canvaswrap{background:#fff;border:2px solid #eee5dc;border-radius:19px;padding:9px;position:relative}.canvaswrap canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:none;border-radius:12px;background:#fff;cursor:crosshair}.board-dark .canvaswrap canvas{background:#292a34}.board-grid .canvaswrap canvas{background-image:linear-gradient(#806da00c 1px,transparent 1px),linear-gradient(90deg,#806da00c 1px,transparent 1px);background-size:40px 40px}.board-tiny .canvaswrap:after{content:'';position:absolute;inset:25%;border:2px dashed #9867ff99;border-radius:8px;pointer-events:none}.wordform{display:flex;gap:8px;width:min(520px,100%)}.wordform input{flex:1;min-width:0;border:1px solid #e8deeb;border-radius:12px;padding:12px;font-size:16px}.wordform button{white-space:nowrap}
 #ov{position:absolute;inset:9px;border-radius:12px;background:#fffdf9ee;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:16px;overflow:auto;z-index:3}#ov h3{font:26px Jua;margin:0}#ov p{margin:0;color:#6f687d;font-size:14px}#ov .opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#ov .opt{background:linear-gradient(135deg,#9e7bff,#7955e8);color:#fff;font:20px Jua;padding:14px 22px;border-radius:16px;box-shadow:0 6px 0 #6244c1}#ov .big{font:38px Jua;color:#e0457c}#ov ol{list-style:none;margin:0;padding:0;width:min(340px,100%);text-align:left}#ov li{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:5px 0;font-size:14px}#ov .gain{color:#2f9a62;font-weight:bold}
 .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 2px}.tools button{border-radius:11px;padding:9px 12px;background:#f2eff6;color:#5f5870}.tools button.active{background:#e9ddff;color:#6843bb}.tools input[type=color]{width:37px;height:35px;border:0;background:none;padding:0}.tools input[type=range]{width:95px}.swatches{display:flex;gap:4px;flex-wrap:wrap}.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ddd;padding:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.card h3{font:17px Jua;margin:0;padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.card h3 small{font:12px 'Gowun Dodum';color:#9a91a6}
@@ -28,10 +28,11 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 28px;display:flex;justify-c
 .sendform{display:flex;padding:9px;gap:7px;border-top:1px solid var(--line)}.sendform input{min-width:0;flex:1;border:1px solid #e8e0e8;border-radius:10px;padding:9px 10px;outline:none}.sendform input:focus{border-color:#b48aff}.sendform button{background:#8d6aee;color:#fff;border-radius:10px;padding:0 14px;font-family:Jua}.sendform.chatf button{background:#4aaee0}
 .lobby{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px}.lobby h2{font:24px Jua;margin:0 0 4px}.lobby .sub{margin:0 0 14px;font-size:13px;color:var(--muted)}.setgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:6px 0 8px}.chip{background:#f6f2fb;color:#5f5870;border-radius:14px;padding:10px 8px;font-size:13px;border:2px solid transparent;text-align:center;line-height:1.3}.chip b{display:block;font:15px Jua}.chip.active{background:#efe6ff;border-color:#9867ff;color:#5a37b0}.chip.ro{pointer-events:none}.modedesc{background:#faf6ff;border-radius:12px;padding:10px 13px;font-size:13px;color:#6a5a86;margin-bottom:14px;min-height:42px}.lobbyfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.lobbyfoot .hint{font-size:12px;color:#8b8493}.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:#6f687d;margin-top:8px}
 .hidden{display:none!important}
-.modalback{position:fixed;inset:0;background:#1711279c;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{background:#fffdf9;border-radius:22px;max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:26px;box-shadow:0 20px 70px #0004}.modal h2{font:27px Jua;margin:0 0 15px}.modal h3{font:18px Jua;margin:19px 0 6px}.modal p,.modal li{font-size:13px;line-height:1.85;color:#5f586b}.modal ul{padding-left:20px}.modal .close{float:right;background:#f2edf6;border-radius:10px;padding:8px 13px}.notice{font-size:12px;color:#9a7081;background:#fff4f6;padding:10px;border-radius:10px}
+.modalback{position:fixed;inset:0;background:#1711279c;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{background:#fffdf9;border-radius:22px;max-width:780px;width:100%;max-height:min(88vh,calc(100dvh - 24px));overflow:auto;padding:26px;box-shadow:0 20px 70px #0004;-webkit-overflow-scrolling:touch}.modal h2{font:27px Jua;margin:0 0 15px}.modal h3{font:18px Jua;margin:19px 0 6px}.modal p,.modal li{font-size:13px;line-height:1.85;color:#5f586b}.modal ul{padding-left:20px}.modal .close{float:right;background:#f2edf6;border-radius:10px;padding:8px 13px}.notice{font-size:12px;color:#9a7081;background:#fff4f6;padding:10px;border-radius:10px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#30263f;color:white;padding:11px 18px;border-radius:30px;box-shadow:var(--shadow);z-index:20;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}.toast.show{opacity:1}
 @media(max-width:900px){.gamegrid{grid-template-columns:1fr}.setgrid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.intro{min-height:310px;padding:27px}.mascot{width:105px;height:105px;right:16px}.mascot:before{font-size:65px}.top{padding:0 18px}main{margin-top:8px}.intro h1{font-size:48px}.features{grid-template-columns:1fr}.setgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.intro{min-height:310px;padding:27px}.mascot{width:105px;height:105px;right:16px}.mascot:before{font-size:65px}.top{padding:0 18px;height:60px}.topright .pill{padding:7px 10px;font-size:11px}main{margin-top:8px;padding:0 12px}.intro h1{font-size:48px}.features{grid-template-columns:1fr}.setgrid{grid-template-columns:1fr}.gamehead{padding:13px 14px}.gamehead strong{font-size:20px}.gamegrid{padding:12px}.canvaswrap{padding:6px}.canvaswrap canvas{border-radius:9px}.tools{gap:6px;padding:10px 0}.tools button{min-height:40px;padding:8px 10px}.tools input[type=range]{width:78px}.sidecol .card{border-radius:14px}.log{height:145px}.sendform input,.sendform button{min-height:42px}.modalback{padding:10px}.modal{border-radius:16px;padding:19px 16px;max-height:calc(100dvh - 20px)}.modal h2{font-size:24px}.modal p,.modal li{font-size:13px;line-height:1.95}}
+@media(max-width:430px){.brand{font-size:23px}.topright .pill{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gamehead{align-items:flex-start}.headbtns{width:100%}.headbtns .smallbtn{flex:1;min-height:40px;padding:8px 7px;font-size:12px}.roomtag{order:-1}.lobby{padding:15px}.lobbyfoot .primary{width:100%}.statusbar{gap:6px}.turn{font-size:16px}.timer,.word,.modebadge{padding:6px 9px;font-size:12px}.tools button{font-size:12px}.tools input[type=color]{width:34px}.swatches{max-width:92px}}
 </style></head>
 <body>
 <header class="top"><div class="brand">캐치마<span>인트</span></div><div class="topright"><span class="pill" id="connection">● 연결 준비</span></div></header>
@@ -46,7 +47,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 28px;display:flex;justify-c
 <button class="soft" id="howto" style="font-size:15px;padding:11px">📖 게임 방법 보기</button>
 <p class="notice">서버 없이 친구와 직접 연결(P2P)되는 무료 방식이에요. 방장이 나가면 방이 닫히니 방장은 끝까지 창을 열어 두세요!</p>
 </div></div>
-<div class="features"><div class="feature"><div class="ico">🎨</div><b>직접 그리는 재미</b><span>펜 굵기와 색을 바꾸고 지우개로 자유롭게 표현해요.</span></div><div class="feature"><div class="ico">🎰</div><b>10가지 모드</b><span>이어그리기, 눈 감고 그리기, 반대로 펜, 룰렛까지!</span></div><div class="feature"><div class="ico">🔗</div><b>설치·서버 없이 P2P</b><span>4자리 코드 하나로 친구와 바로 연결돼요.</span></div><div class="feature"><div class="ico">🏆</div><b>승리수 기록</b><span>우승할 때마다 승리수가 쌓여요. 오늘의 그림왕은 누구?</span></div></div>
+<div class="features"><div class="feature"><div class="ico">🎨</div><b>직접 그리는 재미</b><span>펜 굵기와 색을 바꾸고 지우개로 자유롭게 표현해요.</span></div><div class="feature"><div class="ico">🎰</div><b>30가지 모드</b><span>매 턴 페인터가 정한 제시어로 다양한 그림 규칙에 도전해요!</span></div><div class="feature"><div class="ico">🔗</div><b>설치·서버 없이 P2P</b><span>4자리 코드 하나로 친구와 바로 연결돼요.</span></div><div class="feature"><div class="ico">👥</div><b>최대 5명 플레이</b><span>한 방에 최대 다섯 명이 모여서 함께 그려요.</span></div></div>
 </section>
 
 <section id="game" class="panel">
@@ -58,15 +59,13 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 28px;display:flex;justify-c
 <div class="setgrid">
 <label class="field">라운드 수<select id="sRounds"></select></label>
 <label class="field">제한 시간(초)<select id="sTime"></select></label>
-<label class="field">최대 인원<select id="sMax"></select></label>
+<label class="field">최대 인원(최대 5명)<select id="sMax"></select></label>
 <label class="field">제시어 언어<select id="sLang"><option value="ko">한국어</option><option value="en">English</option><option value="mix">섞어서</option></select></label>
-<label class="field">제시어 선택지<select id="sChoices"><option value="1">자동 배정</option><option value="2">2개 중 선택</option><option value="3">3개 중 선택</option></select></label>
 </div>
 <div style="font-size:13px;color:#6f687d;font-weight:bold">게임 모드</div>
 <div class="modes" id="modes"></div>
 <div class="modedesc" id="modeDesc"></div>
-<label class="field">나만의 제시어 추가 (쉼표 또는 줄바꿈으로 구분)<textarea id="sCustom" maxlength="3000" placeholder="예) 우리 학교, 담임선생님, 김치찌개"></textarea></label>
-<label class="chk"><input type="checkbox" id="sCustomOnly"> 나만의 제시어만 사용하기 (3개 이상 필요)</label>
+<p class="notice">매 턴 페인터가 제시어를 직접 정해요. 제시어는 30자까지 입력할 수 있어요.</p>
 <div class="lobbyfoot"><button class="primary" id="start">▶ 게임 시작</button><span class="hint" id="startHint"></span></div>
 </div>
 
@@ -74,7 +73,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 20px 28px;display:flex;justify-c
 <div class="statusbar"><span class="turn" id="turnText">준비 중…</span><span class="modebadge" id="modeBadge"></span><span class="timer" id="timer">⏱ -</span><span class="word hidden" id="secretWord"></span></div>
 <p class="modenote" id="modeNote"></p>
 <div class="canvaswrap"><canvas id="draw" width="960" height="600"></canvas><div id="ov"></div></div>
-<div class="tools hidden" id="tools"><button id="pen" class="active">✎ 펜</button><button id="eraser">지우개</button><input type="color" id="color" value="#27213b" aria-label="펜 색상"><span class="swatches" id="swatches"></span><input type="range" id="size" min="2" max="28" value="6" aria-label="펜 굵기"><button id="undo">↶ 되돌리기</button><button id="clear">전체 지우기</button><button id="skip">⏭ 건너뛰기</button></div>
+<div class="tools hidden" id="tools"><button id="pen" class="active">✎ 펜</button><button id="fillTool" class="hidden">🪣 채우기</button><button id="eraser">지우개</button><input type="color" id="color" value="#27213b" aria-label="펜 색상"><span class="swatches" id="swatches"></span><input type="range" id="size" min="2" max="28" value="6" aria-label="펜 굵기"><button id="undo">↶ 되돌리기</button><button id="clear">전체 지우기</button><button id="skip">⏭ 건너뛰기</button></div>
 </div>
 </div>
 
@@ -116,11 +115,31 @@ chaos:{e:'🌀',n:'카오스 펜',d:'색과 굵기가 제멋대로 바뀌는 미
 mirror:{e:'🪞',n:'반대로 펜',d:'손을 움직이면 선이 정반대(점대칭) 위치에 그려져요. 뇌가 꼬여요!'},
 dots:{e:'🔹',n:'도트 펜',d:'선 대신 점으로만 찍혀요. 점묘화 장인에 도전하세요.'},
 mashup:{e:'🧪',n:'합성 제시어',d:'두 단어가 합쳐진 제시어! 두 단어를 모두 순서대로 맞혀야 정답이에요.'},
-roulette:{e:'🎰',n:'룰렛 모드',d:'매 턴마다 모드가 무작위로 바뀌어요. 무슨 모드가 걸릴까요?'}};
-const ROULETTE_POOL=['classic','fade','blind','onestroke','chaos','mirror','dots','mashup'];
+ roulette:{e:'🎰',n:'룰렛 모드',d:'매 턴마다 모드가 무작위로 바뀌어요. 무슨 모드가 걸릴까요?'},
+ grid:{e:'▦',n:'격자 스냅',d:'선이 일정한 격자 간격으로만 움직여요.'},
+ vertical:{e:'↔️',n:'좌우 대칭',d:'그림이 세로축을 기준으로 좌우 대칭 복제돼요.'},
+ kaleido:{e:'✳️',n:'만화경',d:'한 획이 네 방향으로 복제돼요.'},
+ blackboard:{e:'🧑‍🏫',n:'분필판',d:'어두운 칠판에 밝은 분필로 그려요.'},
+ mono:{e:'🖍️',n:'단색 고정',d:'이번 턴에는 정해진 한 가지 색만 쓸 수 있어요.'},
+ shapes:{e:'🔺',n:'도형 도장',d:'펜 대신 도형 도장으로 그림을 완성해요.'},
+ fill:{e:'🪣',n:'선 긋고 채우기',d:'펜으로 영역을 그리고 채우기 도구로 안쪽을 색칠해요.'},
+ tiny:{e:'🔍',n:'미니 캔버스',d:'보드 가운데 작은 영역 안에서만 그릴 수 있어요.'},
+ delay:{e:'⌛',n:'잉크 지연',d:'그린 선이 잠시 뒤에 나타나요.'},
+ dashed:{e:'〰️',n:'점선 펜',d:'모든 획이 점선으로 표시돼요.'},
+ oneguess:{e:'🎯',n:'한 번 추측',d:'맞히는 사람마다 정답을 한 번만 제출할 수 있어요.'},
+ wait:{e:'⏳',n:'5초 준비 시간',d:'첫 5초 동안은 그림을 그릴 수 없어요.'},
+ noRepeat:{e:'🚫',n:'중복 답 금지',d:'이미 나온 오답은 다시 입력할 수 없어요.'},
+ silent:{e:'🤫',n:'무음 라운드',d:'이 턴에는 채팅을 사용할 수 없어요.'},
+ mystery:{e:'🥸',n:'익명 화가',d:'턴이 끝날 때까지 페인터 이름을 공개하지 않아요.'},
+ lightning:{e:'⚡',n:'번개 라운드',d:'제한 시간 20초 안에 정답을 맞혀요.'},
+ comeback:{e:'🔄',n:'역전 점수',d:'늦게 맞힐수록 더 높은 점수를 얻어요.'},
+ first:{e:'🥇',n:'첫 정답 승부',d:'가장 먼저 맞힌 사람만 점수를 얻어요.'},
+ teams:{e:'🟦',n:'팀 대결',d:'두 팀의 점수를 합산해 승부를 겨뤄요.'},
+ length:{e:'🔤',n:'글자 수 공개',d:'정답은 숨기고 글자 수만 알려줘요.'}};
+const ROULETTE_POOL=Object.keys(MODES).filter(k=>!['roulette','relay','mashup','teams'].includes(k));
 const KO=[...new Set('고양이,펭귄,아이스크림,비행기,무지개,피자,선풍기,공룡,우산,로봇,축구,달팽이,선물,기차,해바라기,수박,마법사,눈사람,토끼,카메라,소방차,별똥별,도넛,잠수함,거북이,치즈,우주선,나무늘보,햄버거,바나나,강아지,기린,코끼리,사자,호랑이,고래,상어,문어,오징어,나비,벌,개미,거미,뱀,악어,원숭이,판다,곰,여우,늑대,다람쥐,오리,닭,돼지,소,말,양,낙타,캥거루,올빼미,독수리,앵무새,공작,해파리,불가사리,게,새우,김밥,라면,떡볶이,치킨,삼겹살,김치,비빔밥,붕어빵,호떡,초콜릿,사탕,케이크,쿠키,팝콘,커피,우유,포도,딸기,사과,오렌지,파인애플,당근,옥수수,버섯,감자,토마토,자전거,오토바이,버스,택시,배,헬리콥터,로켓,지하철,트럭,굴착기,집,성,다리,등대,피라미드,에펠탑,텐트,침대,의자,책상,냉장고,세탁기,텔레비전,컴퓨터,핸드폰,시계,안경,모자,장갑,양말,신발,가방,열쇠,자물쇠,가위,망치,톱,사다리,전구,촛불,풍선,종,북,기타,피아노,바이올린,마이크,헤드폰,농구,야구,볼링,수영,스키,낚시,요가,태권도,산,바다,화산,폭포,사막,섬,구름,번개,태풍,달,태양,지구,토성,은하수,유령,좀비,드라큘라,천사,인어,해적,닌자,왕관,보물상자,나침반,지도,돋보기,망원경,현미경,주사위,체스,퍼즐,연,팽이,인형,곰인형,그네,미끄럼틀,롤러코스터,회전목마,불꽃놀이,크리스마스트리,산타,호박,허수아비,시소'.split(','))];
 const EN=[...new Set('cat,dog,penguin,ice cream,airplane,rainbow,pizza,fan,dinosaur,umbrella,robot,soccer,snail,gift,train,sunflower,watermelon,wizard,snowman,rabbit,camera,fire truck,shooting star,donut,submarine,turtle,cheese,spaceship,sloth,hamburger,banana,giraffe,elephant,lion,whale,shark,octopus,butterfly,spider,snake,crocodile,monkey,panda,bear,fox,owl,eagle,parrot,jellyfish,crab,sushi,popcorn,coffee,grapes,strawberry,apple,pineapple,carrot,mushroom,bicycle,motorcycle,bus,helicopter,rocket,tractor,castle,bridge,lighthouse,tent,bed,chair,refrigerator,television,laptop,clock,glasses,hat,gloves,shoes,backpack,key,scissors,hammer,ladder,light bulb,candle,balloon,drum,guitar,piano,microphone,basketball,bowling,volcano,waterfall,desert,island,lightning,moon,sun,saturn,ghost,angel,mermaid,pirate,ninja,crown,treasure chest,compass,telescope,dice,kite,teddy bear,swing,roller coaster,fireworks,santa claus,pumpkin,scarecrow'.split(','))];
-const DEFAULTS={rounds:3,time:80,max:8,mode:'classic',lang:'ko',choices:3,custom:'',customOnly:false};
+const DEFAULTS={rounds:3,time:80,max:5,mode:'classic',lang:'ko'};
 
 /* ---------- 유틸 ---------- */
 function toast(t,ms=2400){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),ms)}
@@ -131,12 +150,9 @@ const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏ�
 const JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 function jamo(s){const r=[];for(const ch of s){const c=ch.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3){const i=c-0xAC00;r.push(CHO[Math.floor(i/588)],JUNG[Math.floor(i%588/28)]);const j=JONG[i%28];if(j)r.push(j)}else r.push(ch)}return r}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-function judge(guess,word){const a=norm(guess),b=norm(word);if(!a)return'wrong';if(a===b)return'correct';
-if(a.length>=2&&(b.includes(a)||a.includes(b)))return'similar';
-const ja=jamo(a),jb=jamo(b),d=lev(ja,jb),mx=Math.max(ja.length,jb.length);
-if(a.length>=2&&(1-d/mx)>=0.72)return'similar';if(b.length<=2&&d<=1&&a.length>=b.length)return'similar';return'wrong'}
+function judge(guess,word){const a=norm(guess),b=norm(word);return a&&a===b?'correct':'wrong'}
 const clampN=(v,a,b,d)=>{v=parseInt(v);return isNaN(v)?d:Math.min(b,Math.max(a,v))};
-function cleanSettings(s,minMax){s=s||{};return{rounds:clampN(s.rounds,1,10,3),time:clampN(s.time,20,300,80),max:Math.max(clampN(s.max,2,12,8),minMax||2),mode:MODES[s.mode]?s.mode:'classic',lang:['ko','en','mix'].includes(s.lang)?s.lang:'ko',choices:clampN(s.choices,1,3,3),custom:String(s.custom||'').slice(0,3000),customOnly:!!s.customOnly}}
+function cleanSettings(s,minMax){s=s||{};return{rounds:clampN(s.rounds,1,10,3),time:clampN(s.time,20,300,80),max:Math.min(5,Math.max(clampN(s.max,2,5,5),minMax||2)),mode:MODES[s.mode]?s.mode:'classic',lang:['ko','en','mix'].includes(s.lang)?s.lang:'ko'}}
 function parseWords(str){return[...new Set(String(str||'').split(/[,\n]/).map(x=>x.trim()).filter(x=>x.length>=1&&x.length<=20))].slice(0,300)}
 
 /* ---------- 전역 상태 ---------- */
@@ -199,14 +215,15 @@ if(t.drawerId===id){if(t.mode==='relay'&&H.phase==='drawing')nextRelay(true);els
 else if(H.phase==='drawing')checkAllSolved()}
 function abortGame(msg){clearInterval(H.tick);clearTimeout(H.choiceTimer);clearTimeout(H.nextTimer);H.phase='lobby';bc({t:'sys',m:msg});bc({t:'gameover',ranking:ranking(),winners:[],aborted:true});sendPlayers()}
 const ranking=()=>[...H.players.values()].sort((a,b)=>b.score-a.score).map(p=>({id:p.id,name:p.name,score:p.score}));
-function sendPlayers(){const t=H.turn,live=H.phase==='drawing'||H.phase==='choosing';
-bc({t:'players',list:[...H.players.values()].map(p=>({id:p.id,name:p.name,score:p.score,wins:p.wins,host:p.id===me.id,solved:!!(t&&live&&t.solved.has(p.id)),drawing:!!(t&&live&&t.drawerId===p.id)}))})}
+function sendPlayers(){const t=H.turn,live=H.phase==='drawing'||H.phase==='choosing',ids=[...H.players.keys()];
+bc({t:'players',list:[...H.players.values()].map(p=>({id:p.id,name:p.name,score:p.score,wins:p.wins,team:H.settings.mode==='teams'?ids.indexOf(p.id)%2:null,host:p.id===me.id,solved:!!(t&&live&&t.solved.has(p.id)),drawing:!!(t&&live&&t.drawerId===p.id&&t.mode!=='mystery')}))})}
 
 /* ---------- 호스트: 메시지 처리 ---------- */
 function hostHandle(from,m){if(!m||typeof m!=='object')return;const p=H.players.get(from);if(!p)return;const t=H.turn;
 switch(m.t){
 case'chat':{const now=Date.now();if(now-p.lc<400)return;p.lc=now;const text=String(m.text||'').trim().slice(0,100);if(!text)return;
-if(H.phase==='drawing'&&t&&t.word&&norm(t.word).length>=2&&norm(text).includes(norm(t.word))){if(t.knowers.has(from)||t.solved.has(from)){to(from,{t:'sys',m:'제시어는 채팅으로 알려줄 수 없어요!'});return}onGuess(from,text);return}
+if(t&&t.mode==='silent'&&H.phase==='drawing'){to(from,{t:'sys',m:'무음 라운드에서는 채팅을 사용할 수 없어요.'});return}
+if(H.phase==='drawing'&&t&&t.word&&norm(t.word).length>=2&&norm(text)===norm(t.word)){if(t.knowers.has(from)||t.solved.has(from)){to(from,{t:'sys',m:'제시어는 채팅으로 알려줄 수 없어요!'});return}onGuess(from,text);return}
 bc({t:'chat',id:from,name:p.name,text});break}
 case'guess':{const now=Date.now();if(now-p.lg<150)return;p.lg=now;onGuess(from,String(m.text||''));break}
 case'segs':{if(H.phase!=='drawing'||!t||t.drawerId!==from||!Array.isArray(m.list))return;const out=[];
@@ -214,7 +231,7 @@ for(const raw of m.list.slice(0,200)){const s=cleanSeg(raw);if(!s)continue;if(t.
 if(out.length)bc({t:'segs',list:out,from});break}
 case'undo':{if(H.phase!=='drawing'||!t||t.drawerId!==from||t.mode==='onestroke')return;const i=String(m.i||'').slice(0,24);t.log=t.log.filter(s=>s.i!==i);bc({t:'undo',i,from});break}
 case'clear':{if(H.phase!=='drawing'||!t||t.drawerId!==from||t.mode==='onestroke')return;t.log=[];bc({t:'clear',from});break}
-case'pick':{if(H.phase!=='choosing'||!t||t.drawerId!==from)return;const w=String(m.word||'');if(!t.options.includes(w))return;startDrawing(w);break}
+ case'pick':{if(H.phase!=='choosing'||!t||t.drawerId!==from)return;const w=String(m.word||'').trim().replace(/\s+/g,' ').slice(0,30);if(!w)return;startDrawing(w);break}
 case'skip':{if(!t||t.drawerId!==from)return;if(H.phase==='drawing'&&t.mode==='relay')nextRelay(true);else if(H.phase==='drawing'||H.phase==='choosing')endTurn('skip');break}
 case'wins':{p.wins=clampN(m.n,0,99999,p.wins);sendPlayers();break}
 case'settings':{if(from!==me.id||H.phase!=='lobby')return;H.settings=cleanSettings(m.s,H.players.size);bc({t:'settings',s:H.settings});break}
@@ -223,32 +240,29 @@ case'kick':{if(from!==me.id)return;const id=String(m.id||'');if(id===me.id||!H.p
 }}
 function cleanSeg(s){if(!s||typeof s!=='object')return null;const num=(v,a,b)=>{v=Number(v);return isFinite(v)?Math.min(b,Math.max(a,v)):null};
 const a=num(s.a,0,CW),b=num(s.b,0,CH),x=num(s.x,0,CW),y=num(s.y,0,CH),sz=num(s.s,1,80);if([a,b,x,y,sz].includes(null))return null;
-return{i:String(s.i||'').slice(0,24),k:s.k==='e'?'e':'p',c:/^#[0-9a-fA-F]{6}$/.test(s.c)?s.c:'#000000',s:sz,a,b,x,y}}
+return{i:String(s.i||'').slice(0,24),k:['e','q','f'].includes(s.k)?s.k:'p',c:/^#[0-9a-fA-F]{6}$/.test(s.c)?s.c:'#000000',s:sz,a,b,x,y}}
 
 /* ---------- 호스트: 게임 진행 ---------- */
 function wordPool(){const S=H.settings,custom=parseWords(S.custom);if(S.customOnly&&custom.length>=3)return custom;const base=[];if(S.lang==='ko'||S.lang==='mix')base.push(...KO);if(S.lang==='en'||S.lang==='mix')base.push(...EN);return[...new Set([...base,...custom])]}
 function makeOptions(mode,n){let pool=wordPool();let avail=pool.filter(w=>!H.usedWords.has(w));const need=mode==='mashup'?n*2:n;if(avail.length<need){H.usedWords.clear();avail=pool}
 const s=shuffle(avail);if(mode==='mashup'){const o=[];for(let i=0;i<n;i++)o.push(s[i*2]+' '+s[i*2+1]);return o}return s.slice(0,n)}
 function startGame(){if(H.players.size<2){onMsg({t:'sys',m:'2명 이상 모여야 시작할 수 있어요.'});return}
-if(H.settings.customOnly&&parseWords(H.settings.custom).length<3){onMsg({t:'sys',m:'나만의 제시어를 3개 이상 입력하거나 옵션을 꺼 주세요.'});return}
 const ids=[...H.players.keys()];H.turns=[];const S=H.settings;
 for(let r=0;r<S.rounds;r++){if(S.mode==='relay')H.turns.push({round:r+1,drawerId:ids[r%ids.length]});else ids.forEach(id=>H.turns.push({round:r+1,drawerId:id}))}
 H.turnIdx=-1;H.turn=null;H.usedWords=new Set();H.players.forEach(p=>p.score=0);H.phase='between';
 bc({t:'start'});sendPlayers();clearTimeout(H.nextTimer);H.nextTimer=setTimeout(nextTurn,900)}
-function pub(){const t=H.turn;return{drawerId:t.drawerId,drawerName:(H.players.get(t.drawerId)||{}).name||'?',mode:t.mode,round:t.round,rounds:H.settings.rounds,turnNo:H.turnIdx+1,turnTotal:H.turns.length,total:t.total,left:t.left,segLeft:t.segLeft,seg:t.seg||0,knowers:[...t.knowers]}}
+function pub(){const t=H.turn;return{drawerId:t.drawerId,drawerName:t.mode==='mystery'?'???':(H.players.get(t.drawerId)||{}).name||'?',mode:t.mode,round:t.round,rounds:H.settings.rounds,turnNo:H.turnIdx+1,turnTotal:H.turns.length,total:t.total,left:t.left,segLeft:t.segLeft,seg:t.seg||0,wordLength:t.mode==='length'&&t.word?[...t.word].length:0,knowers:[...t.knowers]}}
 function nextTurn(){clearInterval(H.tick);clearTimeout(H.choiceTimer);clearTimeout(H.nextTimer);
 if(H.players.size<2){abortGame('인원이 부족해서 게임을 종료했어요.');return}
 while(++H.turnIdx<H.turns.length){if(H.players.has(H.turns[H.turnIdx].drawerId))break}
 if(H.turnIdx>=H.turns.length){gameOver();return}
 const tr=H.turns[H.turnIdx];let mode=H.settings.mode;if(mode==='roulette')mode=pick(ROULETTE_POOL);
-const opts=makeOptions(mode,H.settings.choices);
-H.turn={drawerId:tr.drawerId,round:tr.round,mode,word:null,knowers:new Set([tr.drawerId]),solved:new Map(),gain:new Map(),log:[],sids:new Set(),total:0,left:0,segLeft:0,seg:0,relayOrder:[],relayIdx:0,segCount:0,options:opts};
+H.turn={drawerId:tr.drawerId,round:tr.round,mode,word:null,knowers:new Set([tr.drawerId]),solved:new Map(),gain:new Map(),guesses:new Set(),wrongGuesses:new Set(),log:[],sids:new Set(),total:0,left:0,segLeft:0,seg:0,relayOrder:[],relayIdx:0,segCount:0};
 H.phase='choosing';bc({t:'turn',turn:pub()});sendPlayers();
-if(opts.length===1){startDrawing(opts[0]);return}
-to(tr.drawerId,{t:'choose',options:opts,sec:15});H.choiceTimer=setTimeout(()=>{if(H.phase==='choosing')startDrawing(opts[0])},15500)}
-function startDrawing(word){clearTimeout(H.choiceTimer);const t=H.turn,S=H.settings;t.word=word;H.usedWords.add(word);H.phase='drawing';
+to(tr.drawerId,{t:'choose',sec:30});H.choiceTimer=setTimeout(()=>{if(H.phase==='choosing')endTurn('skip')},30000)}
+function startDrawing(word){clearTimeout(H.choiceTimer);const t=H.turn,S=H.settings;t.word=String(word||'').trim().slice(0,30);H.usedWords.add(t.word);H.phase='drawing';
 if(t.mode==='relay'){const ids=[...H.players.keys()].filter(id=>id!==t.drawerId);t.relayOrder=[t.drawerId,...ids];t.seg=Math.max(6,Math.floor(S.time/t.relayOrder.length));t.total=t.seg*t.relayOrder.length;t.segLeft=t.seg;t.relayIdx=0}else{t.total=S.time;t.seg=0;t.segLeft=0}
-t.left=t.total;bc({t:'drawing',turn:pub()});to(t.drawerId,{t:'word',word});sendPlayers();clearInterval(H.tick);H.tick=setInterval(tick,1000)}
+t.left=t.total;if(t.mode==='lightning'){t.total=Math.min(t.total,20);t.left=t.total}bc({t:'drawing',turn:pub()});to(t.drawerId,{t:'word',word:t.word});sendPlayers();clearInterval(H.tick);H.tick=setInterval(tick,1000)}
 function tick(){const t=H.turn;if(!t||H.phase!=='drawing')return;t.left--;if(t.mode==='relay'){t.segLeft--;if(t.segLeft<=0&&t.left>0)nextRelay(false)}
 bc({t:'time',left:t.left,segLeft:t.segLeft});if(t.left<=0)endTurn('time')}
 function nextRelay(force){const t=H.turn;let i=t.relayIdx;do{i++}while(i<t.relayOrder.length&&!H.players.has(t.relayOrder[i]));
@@ -260,15 +274,19 @@ if(!el.length){if(t.mode!=='relay')endTurn('alone');return}if(el.every(id=>t.sol
 function onGuess(from,text){const t=H.turn;if(H.phase!=='drawing'||!t)return;text=text.trim().slice(0,60);if(!text)return;const p=H.players.get(from);if(!p)return;
 if(t.knowers.has(from)){to(from,{t:'sys',m:'제시어를 아는 사람은 정답을 입력할 수 없어요.',a:1});return}
 if(t.solved.has(from)){to(from,{t:'sys',m:'이미 정답을 맞혔어요!',a:1});return}
+if(t.mode==='oneguess'&&t.guesses.has(from)){to(from,{t:'sys',m:'이번 턴 추측 기회를 이미 사용했어요.',a:1});return}
+if(t.mode==='noRepeat'&&t.wrongGuesses.has(norm(text))){to(from,{t:'sys',m:'이미 나온 오답이에요. 다른 답을 입력해 주세요.',a:1});return}
+if(t.mode==='oneguess')t.guesses.add(from);
 const r=judge(text,t.word);
-if(r==='correct'){const pts=50+Math.round(50*t.left/Math.max(1,t.total))+(t.solved.size===0?20:0);t.solved.set(from,pts);p.score+=pts;t.gain.set(from,(t.gain.get(from)||0)+pts);
-const bonus=t.mode==='relay'?15:25;t.knowers.forEach(id=>{const q=H.players.get(id);if(q&&id!==from){q.score+=bonus;t.gain.set(id,(t.gain.get(id)||0)+bonus)}});
+if(r==='correct'){const firstOnly=t.mode==='first'&&t.solved.size>0;let pts=50+Math.round(50*t.left/Math.max(1,t.total))+(t.solved.size===0?20:0);if(t.mode==='comeback')pts=50+Math.round(100*(1-t.left/Math.max(1,t.total)));if(firstOnly)pts=0;t.solved.set(from,pts);p.score+=pts;t.gain.set(from,(t.gain.get(from)||0)+pts);
+const bonus=firstOnly?0:(t.mode==='relay'?15:25);t.knowers.forEach(id=>{const q=H.players.get(id);if(q&&id!==from){q.score+=bonus;t.gain.set(id,(t.gain.get(id)||0)+bonus)}});
+if(t.mode==='teams'&&pts>0){const ids=[...H.players.keys()],team=ids.indexOf(from)%2;ids.forEach((id,i)=>{if(i%2===team&&id!==from){const q=H.players.get(id);q.score+=Math.round(pts/2);t.gain.set(id,(t.gain.get(id)||0)+Math.round(pts/2))}})}
 bc({t:'solved',id:from,name:p.name,pts});sendPlayers();checkAllSolved()}
-else bc({t:'guess',id:from,name:p.name,text,kind:r})}
+else{t.wrongGuesses.add(norm(text));bc({t:'guess',id:from,name:p.name,text,kind:r})}}
 function endTurn(reason){if(H.phase!=='drawing'&&H.phase!=='choosing')return;clearInterval(H.tick);clearTimeout(H.choiceTimer);const t=H.turn;H.phase='between';
 const gains=[...t.gain.entries()].map(([id,pts])=>({name:(H.players.get(id)||{}).name||'?',pts})).sort((a,b)=>b.pts-a.pts);
 bc({t:'turnEnd',word:t.word,reason,gains});sendPlayers();clearTimeout(H.nextTimer);H.nextTimer=setTimeout(nextTurn,6500)}
-function gameOver(){H.phase='lobby';const rk=ranking();const top=rk.length?rk[0].score:0;const winners=top>0?rk.filter(r=>r.score===top).map(r=>r.id):[];bc({t:'gameover',ranking:rk,winners});sendPlayers()}
+function gameOver(){H.phase='lobby';const rk=ranking();let winners=[];if(H.settings.mode==='teams'){const ids=[...H.players.keys()],totals=[0,0];ids.forEach((id,i)=>totals[i%2]+=H.players.get(id).score);const top=Math.max(...totals);if(top>0)winners=ids.filter((id,i)=>totals[i%2]===top)}else{const top=rk.length?rk[0].score:0;winners=top>0?rk.filter(r=>r.score===top).map(r=>r.id):[]}bc({t:'gameover',ranking:rk,winners});sendPlayers()}
 
 /* ---------- 클라이언트 메시지 처리 ---------- */
 let leaving=false;
@@ -306,24 +324,23 @@ function ansLine(m){const d=document.createElement('div');d.className='m'+(m.id=
 
 /* ---------- UI: 플레이어/승리수 ---------- */
 function renderPlayers(){const box=$('#players');box.innerHTML='';const list=C.players.slice().sort((a,b)=>b.score-a.score);$('#pcount').textContent=list.length+'명';
-list.forEach(p=>{const r=document.createElement('div');r.className='prow'+(p.id===me.id?' me':'');const n=document.createElement('span');n.className='pname';
-let txt=p.name+(p.host?' 👑':'')+(p.drawing?' ✏️':'')+(p.solved?' ✅':'');n.textContent=txt;n.title=p.name;
+ list.forEach(p=>{const r=document.createElement('div');r.className='prow'+(p.id===me.id?' me':'');const n=document.createElement('span');n.className='pname';
+let txt=(p.team==null?'':(p.team===0?'🟦 ':'🟧 '))+p.name+(p.host?' 👑':'')+(p.drawing?' ✏️':'')+(p.solved?' ✅':'');n.textContent=txt;n.title=p.name;
 if(isHost&&p.id!==me.id){const k=document.createElement('button');k.className='kick';k.textContent='✕';k.title='내보내기';k.onclick=()=>{if(confirm(p.name+'님을 내보낼까요?'))toHost({t:'kick',id:p.id})};n.append(' ',k)}
 const s=document.createElement('span');s.className='pnum';s.textContent=p.score+'점';const w=document.createElement('span');w.className='pnum';w.textContent='🏆 '+p.wins;r.append(n,s,w);box.append(r)})}
 $('#winHelp').onclick=e=>{e.stopPropagation();$('#winBubble').classList.toggle('show')};document.addEventListener('click',()=>$('#winBubble').classList.remove('show'));
 
 /* ---------- UI: 로비/설정 ---------- */
 function fillOpts(sel,vals,fmt){const s=$(sel);s.innerHTML='';vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=fmt(v);s.append(o)})}
-fillOpts('#sRounds',[1,2,3,4,5,6,7,8,9,10],v=>v+'라운드');fillOpts('#sTime',[30,45,60,80,100,120,150,180,240,300],v=>v+'초');fillOpts('#sMax',[2,3,4,5,6,7,8,9,10,11,12],v=>v+'명');
+fillOpts('#sRounds',[1,2,3,4,5,6,7,8,9,10],v=>v+'라운드');fillOpts('#sTime',[30,45,60,80,100,120,150,180,240,300],v=>v+'초');fillOpts('#sMax',[2,3,4,5],v=>v+'명');
 Object.entries(MODES).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.mode=k;b.innerHTML='<b></b>';b.firstChild.textContent=v.e+' '+v.n;b.onclick=()=>{if(isHost){$('#modes').dataset.sel=k;pushSettings(k)}};$('#modes').append(b)});
-function readSettings(modeOverride){return{rounds:$('#sRounds').value,time:$('#sTime').value,max:$('#sMax').value,mode:modeOverride||C.settings.mode,lang:$('#sLang').value,choices:$('#sChoices').value,custom:$('#sCustom').value,customOnly:$('#sCustomOnly').checked}}
+function readSettings(modeOverride){return{rounds:$('#sRounds').value,time:$('#sTime').value,max:$('#sMax').value,mode:modeOverride||C.settings.mode,lang:$('#sLang').value}}
 function pushSettings(modeOverride){if(!isHost)return;toHost({t:'settings',s:readSettings(modeOverride)})}
-['#sRounds','#sTime','#sMax','#sLang','#sChoices','#sCustomOnly'].forEach(s=>$(s).addEventListener('change',()=>pushSettings()));
-let cT=null;$('#sCustom').addEventListener('input',()=>{clearTimeout(cT);cT=setTimeout(()=>pushSettings(),450)});
-function fillSettings(){const s=C.settings;$('#sRounds').value=s.rounds;$('#sTime').value=s.time;$('#sMax').value=s.max;$('#sLang').value=s.lang;$('#sChoices').value=s.choices;$('#sCustomOnly').checked=s.customOnly;if(document.activeElement!==$('#sCustom'))$('#sCustom').value=s.custom;
+['#sRounds','#sTime','#sMax','#sLang'].forEach(s=>$(s).addEventListener('change',()=>pushSettings()));
+function fillSettings(){const s=C.settings;$('#sRounds').value=s.rounds;$('#sTime').value=s.time;$('#sMax').value=s.max;$('#sLang').value=s.lang;
 $$('.chip').forEach(c=>{c.classList.toggle('active',c.dataset.mode===s.mode);c.classList.toggle('ro',!isHost)});
 const md=MODES[s.mode];$('#modeDesc').textContent=md.e+' '+md.n+' — '+md.d;
-['#sRounds','#sTime','#sMax','#sLang','#sChoices','#sCustom','#sCustomOnly'].forEach(x=>$(x).disabled=!isHost);
+['#sRounds','#sTime','#sMax','#sLang'].forEach(x=>$(x).disabled=!isHost);
 $('#lobbySub').textContent=isHost?'당신이 방장이에요. 설정을 바꾸면 모두에게 바로 적용돼요.':'방장이 설정을 정하고 있어요. (보기 전용)';updateStartBtn()}
 function updateStartBtn(){const b=$('#start');b.classList.toggle('hidden',!isHost);const n=C.players.length;b.disabled=n<2;$('#startHint').textContent=isHost?(n<2?'2명 이상 모이면 시작할 수 있어요. (현재 '+n+'명)':'현재 '+n+'명 · 시작할 준비 완료!'):'방장이 시작하기를 기다리는 중…'}
 $('#start').onclick=()=>toHost({t:'start'});
@@ -334,18 +351,18 @@ function showLobby(){$('#playView').classList.add('hidden');$('#lobbyView').clas
 const amDrawer=()=>!!(C.turn&&C.phase==='drawing'&&C.turn.drawerId===me.id);
 const isKnower=()=>!!(C.turn&&(C.turn.knowers.includes(me.id)||C.turn.drawerId===me.id));
 const mode=()=>C.turn?C.turn.mode:'classic';
-function setTimer(left,seg){const t=$('#timer');t.textContent='⏱ '+left+(C.turn&&C.turn.mode==='relay'&&seg>0?' · ✏️'+seg:'');t.classList.toggle('low',left<=10)}
+function setTimer(left,seg){const t=$('#timer');if(C.turn)C.turn.left=left;t.textContent='⏱ '+left+(C.turn&&C.turn.mode==='relay'&&seg>0?' · ✏️'+seg:'');t.classList.toggle('low',left<=10)}
 function applyTurnUI(){const t=C.turn;if(!t)return;const md=MODES[t.mode];$('#modeBadge').textContent=md.e+' '+md.n;
 const info=(t.mode==='relay'?'라운드 ':'라운드 ')+t.round+'/'+t.rounds;
-if(C.phase==='choosing')$('#turnText').textContent=(t.drawerId===me.id?'제시어를 골라 주세요!':t.drawerName+'님이 제시어를 고르는 중…');
+if(C.phase==='choosing')$('#turnText').textContent=(t.drawerId===me.id?'제시어를 직접 입력해 주세요!':t.drawerName+'님이 제시어를 정하는 중…');
 else if(C.phase==='drawing')$('#turnText').textContent=(t.drawerId===me.id?'당신이 그릴 차례예요!':t.drawerName+'님이 그리고 있어요')+' · '+info;
 const w=$('#secretWord');if(C.phase==='drawing'){w.classList.remove('hidden');w.textContent=C.word&&isKnower()?'제시어: '+C.word:'제시어를 맞혀 보세요!'}
-let note=md.d;if(t.mode==='blind'&&amDrawer())note='🙈 화면에 그림이 보이지 않아요. 감으로 그려요!';$('#modeNote').textContent=note}
+let note=md.d;if(t.mode==='blind'&&amDrawer())note='🙈 화면에 그림이 보이지 않아요. 감으로 그려요!';if(t.mode==='length'&&t.wordLength)note+=' · 정답 글자 수: '+t.wordLength;$('#modeNote').textContent=note}
 function updateGuessUI(){const i=$('#guess'),b=$('#guessform button');let dis=true,ph='라운드가 시작되면 입력할 수 있어요';
 if(C.phase==='drawing'){if(amDrawer())ph='그리는 사람은 정답을 입력할 수 없어요';else if(isKnower())ph='제시어를 본 사람은 입력할 수 없어요';else if(C.solved)ph='정답! 나머지 사람들을 기다려요 🎉';else{dis=false;ph='정답을 마음껏 입력하세요 (무제한!)'}}
 const was=i.disabled;i.disabled=dis;b.disabled=dis;i.placeholder=ph;if(was&&!dis)i.focus()}
-function applyTools(){const on=amDrawer();$('#tools').classList.toggle('hidden',!on);if(!on)return;const m=mode();
-$('#color').disabled=$('#size').disabled=(m==='chaos');$$('.sw').forEach(s=>s.disabled=(m==='chaos'));$('#undo').disabled=$('#clear').disabled=(m==='onestroke');$('#eraser').disabled=(m==='onestroke');if(m==='onestroke')setTool('pen');
+function applyTools(){const on=amDrawer();$('#tools').classList.toggle('hidden',!on);const m=mode();document.body.classList.toggle('board-dark',m==='blackboard');document.body.classList.toggle('board-grid',m==='grid');document.body.classList.toggle('board-tiny',m==='tiny');$('#fillTool').classList.toggle('hidden',m!=='fill');if(on&&m!=='fill'&&tool==='fill')setTool('pen');if(!on)return;
+const locked=['chaos','mono','blackboard','shapes'].includes(m);$('#color').disabled=$('#size').disabled=locked;$('.swatches').classList.toggle('hidden',locked);$$('.sw').forEach(s=>s.disabled=locked);$('#undo').disabled=$('#clear').disabled=(m==='onestroke');$('#eraser').disabled=(m==='onestroke'||m==='shapes');if(['onestroke','shapes'].includes(m))setTool('pen');
 $('#skip').textContent=m==='relay'?'⏭ 다음 사람에게 넘기기':'⏭ 건너뛰기';
 canvas.style.opacity=(m==='blind')?'0':'1'}
 
@@ -358,10 +375,8 @@ function onTurn(t){C.turn=t;C.phase='choosing';C.word=null;C.solved=false;segs=[
 logLine('#answers','sys','— 라운드 '+t.round+'/'+t.rounds+' · '+t.drawerName+'님 차례 —');
 $('#secretWord').classList.add('hidden');$('#timer').textContent='⏱ -';$('#timer').classList.remove('low');applyTurnUI();applyTools();updateGuessUI();
 if(t.drawerId!==me.id)showOv(el('h3',null,'✏️ '+t.drawerName+'님이 제시어를 고르는 중…'),el('p',null,'곧 시작돼요. 준비하세요!'))}
-function onChoose(m){clearInterval(chooseTimer);let s=m.sec||15;const h=el('h3',null,'🎯 제시어를 골라요!'),c=el('p',null,'남은 시간 '+s+'초 (시간이 지나면 자동 선택)'),o=el('div','opts');
-m.options.forEach(w=>{const b=el('button','opt',w);b.onclick=()=>{clearInterval(chooseTimer);toHost({t:'pick',word:w});hideOv()};o.append(b)});
-const mm=C.turn?MODES[C.turn.mode]:null;showOv(h,mm?el('p',null,mm.e+' '+mm.n+' — '+mm.d):el('p'),o,c);
-chooseTimer=setInterval(()=>{s--;c.textContent='남은 시간 '+Math.max(0,s)+'초 (시간이 지나면 자동 선택)';if(s<=0)clearInterval(chooseTimer)},1000)}
+function onChoose(m){clearInterval(chooseTimer);let s=m.sec||30;const h=el('h3',null,'🎯 이번 턴 제시어 정하기'),c=el('p',null,'페인터만 볼 수 있어요 · '+s+'초'),form=el('form','wordform'),input=el('input'),submit=el('button','primary','제시어 확정');input.maxLength=30;input.placeholder='직접 제시어를 입력하세요 (최대 30자)';input.autocomplete='off';input.setAttribute('aria-label','이번 턴 제시어');form.append(input,submit);form.onsubmit=e=>{e.preventDefault();const word=input.value.trim().replace(/\s+/g,' ');if(!word){input.focus();return}clearInterval(chooseTimer);toHost({t:'pick',word});hideOv()};const mm=C.turn?MODES[C.turn.mode]:null;showOv(h,mm?el('p',null,mm.e+' '+mm.n+' — '+mm.d):el('p'),form,c);input.focus();
+chooseTimer=setInterval(()=>{s--;c.textContent='페인터만 볼 수 있어요 · '+Math.max(0,s)+'초 남음';if(s<=0)clearInterval(chooseTimer)},1000)}
 function onDrawing(t){clearInterval(chooseTimer);hideOv();C.turn=t;C.phase='drawing';segs=[];stopFade();repaint();oneUsed=false;drawing=false;chaosS.t=0;
 if(!(C.word&&t.knowers.includes(me.id)&&t.drawerId===me.id))C.word=(t.drawerId===me.id?C.word:null);
 setTimer(t.left,t.segLeft);applyTurnUI();updateGuessUI();applyTools();if(t.mode==='fade')startFade();
@@ -383,8 +398,9 @@ logLine('#answers','sys',m.aborted?'게임이 중단됐어요.':'🏆 게임 종
 /* ---------- 캔버스 ---------- */
 const canvas=$('#draw'),ctx=canvas.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';
 let segs=[],fadeOn=false,fadeRaf=0;
-function paintSeg(s,alpha){ctx.save();ctx.globalAlpha=alpha==null?1:alpha;ctx.globalCompositeOperation=s.k==='e'?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineWidth=s.s;
-if(s.a===s.x&&s.b===s.y){ctx.beginPath();ctx.arc(s.a,s.b,s.s/2,0,Math.PI*2);ctx.fill()}else{ctx.beginPath();ctx.moveTo(s.a,s.b);ctx.lineTo(s.x,s.y);ctx.stroke()}ctx.restore()}
+function floodAt(x,y,color){const w=CW,h=CH,px=ctx.getImageData(0,0,w,h),d=px.data,at=(y*w+x)*4,old=[d[at],d[at+1],d[at+2],d[at+3]],hex=parseInt(color.slice(1),16),next=[hex>>16&255,hex>>8&255,hex&255,255];if(old.every((v,i)=>v===next[i]))return;const stack=[[x,y]],seen=new Uint8Array(w*h);while(stack.length){const [sx,sy]=stack.pop();let xx=sx;while(xx>=0){const idx=sy*w+xx,pi=idx*4;if(seen[idx]||d[pi]!==old[0]||d[pi+1]!==old[1]||d[pi+2]!==old[2]||d[pi+3]!==old[3])break;xx--}xx++;let up=false,down=false;for(;xx<w;xx++){const idx=sy*w+xx,pi=idx*4;if(seen[idx]||d[pi]!==old[0]||d[pi+1]!==old[1]||d[pi+2]!==old[2]||d[pi+3]!==old[3])break;seen[idx]=1;d[pi]=next[0];d[pi+1]=next[1];d[pi+2]=next[2];d[pi+3]=255;if(sy>0){const ni=idx-w,ok=!seen[ni]&&d[ni*4]===old[0]&&d[ni*4+1]===old[1]&&d[ni*4+2]===old[2]&&d[ni*4+3]===old[3];if(ok&&!up)stack.push([xx,sy-1]);up=ok}else up=false;if(sy<h-1){const ni=idx+w,ok=!seen[ni]&&d[ni*4]===old[0]&&d[ni*4+1]===old[1]&&d[ni*4+2]===old[2]&&d[ni*4+3]===old[3];if(ok&&!down)stack.push([xx,sy+1]);down=ok}else down=false} }ctx.putImageData(px,0,0)}
+function paintSeg(s,alpha){if(s.k==='f'){floodAt(Math.max(0,Math.min(CW-1,Math.round(s.x))),Math.max(0,Math.min(CH-1,Math.round(s.y))),s.c);return}ctx.save();ctx.globalAlpha=alpha==null?1:alpha;ctx.globalCompositeOperation=s.k==='e'?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineWidth=s.s;
+if(mode()==='dashed')ctx.setLineDash([s.s*1.7,s.s*1.2]);if(s.k==='q'){ctx.fillRect(s.x-s.s/2,s.y-s.s/2,s.s,s.s)}else if(s.a===s.x&&s.b===s.y){ctx.beginPath();ctx.arc(s.a,s.b,s.s/2,0,Math.PI*2);ctx.fill()}else{ctx.beginPath();ctx.moveTo(s.a,s.b);ctx.lineTo(s.x,s.y);ctx.stroke()}ctx.restore()}
 function repaint(){ctx.clearRect(0,0,CW,CH);if(!fadeOn)segs.forEach(s=>paintSeg(s))}
 function clearCanvas(){segs=[];stopFade();ctx.clearRect(0,0,CW,CH)}
 function startFade(){fadeOn=true;cancelAnimationFrame(fadeRaf);const loop=()=>{if(!fadeOn)return;const now=performance.now();segs=segs.filter(s=>now-s.ts<FADE_MS);ctx.clearRect(0,0,CW,CH);for(const s of segs){const age=now-s.ts;paintSeg(s,age<1500?1:Math.max(0,1-(age-1500)/(FADE_MS-1500)))}fadeRaf=requestAnimationFrame(loop)};fadeRaf=requestAnimationFrame(loop)}
@@ -392,21 +408,22 @@ function stopFade(){fadeOn=false;cancelAnimationFrame(fadeRaf)}
 function onSegs(m){if(m.from===me.id)return;for(const s of m.list||[]){const c=Object.assign({},s);if(fadeOn)c.ts=performance.now();segs.push(c);if(!fadeOn)paintSeg(c)}}
 
 let tool='pen',drawing=false,last=null,sid='',oneUsed=false,pending=[],flushT=null,dotLast=null,chaosS={c:'#27213b',s:8,t:0};
-function ptr(e){const r=canvas.getBoundingClientRect();let x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;x=Math.max(0,Math.min(CW,x));y=Math.max(0,Math.min(CH,y));if(mode()==='mirror'){x=CW-x;y=CH-y}return{x:Math.round(x*10)/10,y:Math.round(y*10)/10}}
-function curStyle(){const size=Number($('#size').value);if(tool==='eraser')return{k:'e',c:'#ffffff',s:size*2};
+function ptr(e){const r=canvas.getBoundingClientRect();let x=(e.clientX-r.left)*CW/r.width,y=(e.clientY-r.top)*CH/r.height;const m=mode();if(m==='tiny'){x=Math.max(240,Math.min(720,x));y=Math.max(150,Math.min(450,y))}if(m==='grid'){x=Math.round(x/40)*40;y=Math.round(y/40)*40}if(m==='mirror'){x=CW-x;y=CH-y}if(m==='vertical'||m==='kaleido'){x=Math.max(0,Math.min(CW/2,x))}return{x:Math.round(x*10)/10,y:Math.round(y*10)/10}}
+function curStyle(){const size=Number($('#size').value),m=mode();if(tool==='eraser')return{k:'e',c:'#ffffff',s:size*2};if(m==='shapes')return{k:'q',c:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),s:size*2};if(m==='blackboard')return{k:'p',c:'#ffffff',s:size};if(m==='mono')return{k:'p',c:'#e94b85',s:size};
 if(mode()==='chaos'){const now=performance.now();if(now-chaosS.t>650){chaosS={c:'#'+[0,0,0].map(()=>(30+Math.floor(Math.random()*200)).toString(16).padStart(2,'0')).join(''),s:3+Math.floor(Math.random()*30),t:now}}return{k:'p',c:chaosS.c,s:chaosS.s}}
 return{k:'p',c:$('#color').value,s:size}}
-function emit(a,b,x,y,st){const n={i:sid,k:st.k,c:st.c,s:st.s,a,b,x,y};const local=Object.assign({},n);if(fadeOn)local.ts=performance.now();segs.push(local);paintSeg(local);pending.push(n);if(!flushT)flushT=setTimeout(flush,40)}
+function emit(a,b,x,y,st){const m=mode(),base={i:sid,k:st.k,c:st.c,s:st.s,a,b,x,y},items=[base];if(m==='vertical')items.push({...base,a:CW-a,b,x:CW-x});if(m==='kaleido'){items.push({...base,a:CW-a,b:CH-b,x:CW-x,y:CH-y},{...base,a:x,b:CH-y,x:a,y:CH-b},{...base,a:CW-x,b:y,x:CW-a,y:b})}for(const n of items){const local=Object.assign({},n);if(fadeOn)local.ts=performance.now();segs.push(local);paintSeg(local);pending.push(n)}if(!flushT)flushT=setTimeout(flush,m==='delay'?1100:40)}
 function flush(){clearTimeout(flushT);flushT=null;if(!pending.length)return;const list=pending;pending=[];toHost({t:'segs',list})}
-canvas.addEventListener('pointerdown',e=>{if(!amDrawer())return;const m=mode();if(m==='onestroke'&&oneUsed)return;e.preventDefault();try{canvas.setPointerCapture(e.pointerId)}catch(x){}
-drawing=true;sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);last=ptr(e);dotLast=last;emit(last.x,last.y,last.x,last.y,curStyle())});
+canvas.addEventListener('pointerdown',e=>{if(!amDrawer())return;const m=mode();if(m==='onestroke'&&oneUsed)return;if(m==='wait'&&C.turn.total-C.turn.left<5){toast('5초 준비 시간이 끝나면 그릴 수 있어요!');return}e.preventDefault();try{canvas.setPointerCapture(e.pointerId)}catch(x){}
+drawing=true;sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);last=ptr(e);dotLast=last;if(m==='fill'&&tool==='fill'){const st={k:'f',c:$('#color').value,s:1};emit(last.x,last.y,last.x,last.y,st);flush();drawing=false;return}emit(last.x,last.y,last.x,last.y,curStyle())});
 canvas.addEventListener('pointermove',e=>{if(!drawing||!amDrawer())return;const p=ptr(e),st=curStyle();
 if(mode()==='dots'&&st.k==='p'){if(Math.hypot(p.x-dotLast.x,p.y-dotLast.y)<st.s*2+8)return;dotLast=p;emit(p.x,p.y,p.x,p.y,st);last=p;return}
+if(mode()==='shapes'){emit(p.x,p.y,p.x,p.y,st);last=p;return}
 emit(last.x,last.y,p.x,p.y,st);last=p});
 const endDraw=()=>{if(!drawing)return;drawing=false;if(mode()==='onestroke')oneUsed=true;flush()};
 canvas.addEventListener('pointerup',endDraw);canvas.addEventListener('pointercancel',endDraw);canvas.addEventListener('lostpointercapture',endDraw);
-function setTool(t){tool=t;$('#pen').classList.toggle('active',t==='pen');$('#eraser').classList.toggle('active',t==='eraser')}
-$('#pen').onclick=()=>setTool('pen');$('#eraser').onclick=()=>setTool('eraser');
+function setTool(t){tool=t;$('#pen').classList.toggle('active',t==='pen');$('#fillTool').classList.toggle('active',t==='fill');$('#eraser').classList.toggle('active',t==='eraser')}
+$('#pen').onclick=()=>setTool('pen');$('#fillTool').onclick=()=>setTool('fill');$('#eraser').onclick=()=>setTool('eraser');
 ['#27213b','#ff4d6d','#ff9f1c','#ffd60a','#2ec27e','#1fb6e8','#4361ee','#9b5de5','#8d5524','#ffffff'].forEach(c=>{const b=document.createElement('button');b.className='sw';b.type='button';b.style.background=c;b.setAttribute('aria-label',c);b.onclick=()=>{$('#color').value=c;setTool('pen')};$('#swatches').append(b)});
 $('#undo').onclick=()=>{if(!amDrawer()||mode()==='onestroke'||!segs.length)return;flush();const i=segs[segs.length-1].i;segs=segs.filter(s=>s.i!==i);repaint();toHost({t:'undo',i})};
 $('#clear').onclick=()=>{if(!amDrawer()||mode()==='onestroke')return;flush();segs=[];repaint();toHost({t:'clear'})};
@@ -437,8 +454,8 @@ const TERMS=[
 ['제6조 (서비스의 내용 및 구조)','① 서비스는 회원가입 없이 닉네임만으로 이용할 수 있는 무료 서비스입니다.<br>② 서비스는 별도의 게임 서버를 두지 않고 P2P 연결을 기반으로 작동합니다. 방장의 브라우저가 해당 방의 진행(라운드·점수·타이머 판정)을 담당하며, 다른 이용자의 브라우저는 방장에게 직접 연결됩니다.<br>③ P2P 연결을 맺기 위한 최초의 신호 교환(시그널링)에는 제3자가 운영하는 공개 중개 서버(PeerJS 클라우드 등)와 STUN/TURN 서버가 사용될 수 있습니다.<br>④ 방장이 접속을 종료하거나 네트워크가 끊어지면 해당 방은 즉시 종료되며, 방의 데이터는 복구되지 않습니다.<br>⑤ 서비스에는 클래식, 이어그리기, 사라지는 잉크, 눈 감고 그리기, 한 획 모드, 카오스 펜, 반대로 펜, 도트 펜, 합성 제시어, 룰렛 모드 등의 게임 모드가 제공되며, 모드의 종류와 규칙은 운영자의 판단에 따라 추가·변경·삭제될 수 있습니다.'],
 ['제7조 (이용 환경)','① 서비스는 WebRTC를 지원하는 최신 버전의 웹 브라우저에서 이용하는 것을 권장합니다.<br>② 이용자의 네트워크 환경(공용 와이파이, 기업·학교 방화벽, 대칭형 NAT, 통신사 제한 등)에 따라 P2P 연결이 성립하지 않을 수 있으며, 이 경우 다른 네트워크로 변경하여 다시 시도하여야 합니다.<br>③ 이용에 필요한 기기, 브라우저, 인터넷 접속 및 통신 요금은 이용자가 부담합니다.'],
 ['제8조 (닉네임)','① 이용자는 한글, 영문, 숫자, 공백, 밑줄(_), 하이픈(-)을 사용하여 12자 이내의 닉네임을 정할 수 있습니다.<br>② 이용자는 타인을 사칭하거나, 타인의 권리·명예를 침해하거나, 욕설·비속어·혐오 표현·성적 표현·개인정보를 포함하는 닉네임을 사용해서는 안 됩니다.<br>③ 같은 방에 동일한 닉네임이 있는 경우 서비스가 닉네임 뒤에 번호를 붙여 구분할 수 있습니다.'],
-['제9조 (방 및 방장의 권한)','① 방장은 라운드 수, 제한 시간, 최대 인원, 제시어 언어, 제시어 선택지 수, 게임 모드, 사용자 지정 제시어 등 방 설정을 변경하고 게임을 시작할 수 있습니다.<br>② 방장은 규칙을 위반하거나 게임 진행을 방해하는 이용자를 방에서 내보낼 수 있습니다.<br>③ 방장은 자신이 입력한 사용자 지정 제시어가 제11조에 따른 금지 콘텐츠를 포함하지 않도록 할 책임이 있습니다.'],
-['제10조 (게임 규칙, 점수 및 승리수)','① 각 턴마다 그림을 그리는 이용자는 제시어를 그림으로만 표현하여야 하며, 채팅·정답 입력 등 문자를 이용하여 제시어를 직접 또는 간접적으로 알려서는 안 됩니다. 서비스는 제시어가 포함된 채팅을 제한할 수 있습니다.<br>② 서비스는 힌트 제공 기능을 제공하지 않으며, 이용자는 외부 수단을 이용하여 부정한 방법으로 제시어를 알아내서는 안 됩니다.<br>③ 그림 그리기, 되돌리기, 전체 지우기, 건너뛰기 등 그림 관련 기능은 해당 턴에서 그림을 그리는 이용자만 사용할 수 있습니다.<br>④ 정답 입력은 횟수에 제한이 없으며, 입력한 정답이 제시어와 유사한 경우 “비슷했어요!”라는 표시가 나타날 수 있습니다. 유사 여부는 서비스의 자체 알고리즘으로 판단하며 그 정확성을 보증하지 않습니다.<br>⑤ 점수는 정답을 맞힌 시점의 남은 시간, 정답 순서 및 모드별 규칙에 따라 부여되며, 게임이 종료되었을 때 최고 점수를 기록한 이용자(동점인 경우 복수)가 우승자가 됩니다.'],
+['제9조 (방 및 방장의 권한)','① 방장은 라운드 수, 제한 시간, 최대 인원, 제시어 언어와 게임 모드 등 방 설정을 변경하고 게임을 시작할 수 있습니다.<br>② 페인터는 자신의 차례에 30자 이내의 제시어를 직접 정합니다. 제시어는 페인터에게만 표시되며 턴이 끝나면 공개됩니다.<br>③ 방장은 규칙을 위반하거나 게임 진행을 방해하는 이용자를 방에서 내보낼 수 있습니다.'],
+['제10조 (게임 규칙, 점수 및 승리수)','① 각 턴의 페인터는 제시어를 그림으로 표현하여야 하며, 채팅·정답 입력 등으로 제시어를 직접 알려서는 안 됩니다. 특정 모드에서는 채팅 기능이 제한될 수 있습니다.<br>② 정답은 제시어와 완전히 일치해야 인정됩니다. 일부 단어, 비슷한 표현 또는 오타는 정답으로 인정되지 않습니다. 게임은 입력의 대소문자, 공백, 일반 문장부호 차이를 정규화하여 비교할 수 있습니다.<br>③ 그림 도구는 해당 턴의 페인터만 사용할 수 있습니다. 한 번 추측 모드, 첫 정답 승부 모드 등에서는 해당 모드의 제한 및 점수 규칙이 적용됩니다.<br>④ 점수는 정답을 맞힌 시점, 팀 규칙 및 선택된 모드에 따라 부여되며, 게임이 종료되었을 때 최고 점수를 기록한 이용자(동점인 경우 복수)가 우승자가 됩니다.'],
 ['제11조 (승리수의 저장)','① 승리수는 서비스가 이용자의 브라우저에 저장하는 쿠키(쿠키 사용이 불가능한 경우 브라우저 저장소)에 기록됩니다.<br>② 쿠키 또는 브라우저 저장소가 삭제·초기화되거나 다른 기기·브라우저에서 접속하는 경우 승리수는 사라지거나 이전되지 않습니다.<br>③ 승리수는 이용자의 브라우저가 방장에게 직접 알려주는 값에 기반하므로 그 정확성과 영구적 보존을 운영자가 보증하지 않으며, 승리수의 상실 또는 오류에 대하여 운영자는 책임을 지지 않습니다.'],
 ['제3장 이용자의 의무와 콘텐츠',null],
 ['제12조 (이용자의 준수사항)','이용자는 다음 각 호의 행위를 해서는 안 됩니다.<br>1. 타인의 개인정보, 연락처, 주소, 학교, 계정 정보, 비밀번호 등을 채팅·정답 입력·그림·닉네임으로 게시하는 행위<br>2. 타인에 대한 욕설, 비방, 명예훼손, 협박, 괴롭힘, 스토킹, 따돌림 행위<br>3. 인종, 성별, 지역, 연령, 장애, 종교, 성적 지향 등을 이유로 한 차별·혐오 표현<br>4. 음란·선정적이거나 폭력적·잔혹한 그림, 문구 또는 이를 연상시키는 제시어를 전송하는 행위<br>5. 아동·청소년에게 유해한 콘텐츠를 전송하거나 아동·청소년을 대상으로 한 부적절한 접근 행위<br>6. 타인의 저작권, 상표권, 초상권 등 지식재산권 및 기타 권리를 침해하는 콘텐츠의 전송<br>7. 불법 정보, 도박·사행성 정보, 범죄를 교사하거나 방조하는 내용의 전송<br>8. 서비스의 정상적인 운영을 방해하는 행위(과도한 메시지 전송, 비정상적 트래픽 발생, 자동화 프로그램 사용, 코드 변조, 취약점 악용, 다른 이용자 기기에 대한 공격 등)<br>9. 점수·승리수·결과를 조작하거나 제시어를 부정한 방법으로 알아내려는 행위<br>10. 다른 이용자의 IP 주소 등 접속 정보를 수집·공개·악용하는 행위<br>11. 기타 관련 법령, 이 약관 또는 공서양속에 위반되는 행위'],
@@ -454,6 +471,18 @@ const TERMS=[
 ['제21조 (이용자에 대한 손해배상)','이용자가 이 약관을 위반하여 운영자 또는 제3자에게 손해를 입힌 경우 해당 이용자는 그 손해를 배상할 책임이 있습니다.'],
 ['제22조 (분쟁의 해결 및 준거법)','① 서비스 이용과 관련하여 운영자와 이용자 사이에 분쟁이 발생한 경우 양 당사자는 성실하게 협의하여 해결하도록 노력합니다.<br>② 협의로 해결되지 않는 경우 민사소송법 등 관련 법령이 정하는 관할 법원에 소를 제기할 수 있습니다.<br>③ 이 약관과 서비스 이용에 관하여는 대한민국 법령을 준거법으로 합니다.'],
 ['제23조 (문의처)','서비스 이용, 약관, 개인정보, 신고에 관한 문의는 아래 연락처로 보내 주세요. 문의 시 비밀번호 등 불필요한 개인정보는 보내지 마세요.<br>· 운영자: 자회자회 (YouTube @자회자회)<br>· 이메일: <b>jihuluckyman@naver.com</b>'],
+['제5장 세부 운영 기준',null],
+['제24조 (서비스 접속과 이용 절차)','① 이용자는 지원되는 브라우저에서 서비스 주소를 열고, 화면에 안내된 닉네임을 입력한 뒤 방을 만들거나 방 코드를 입력하여 방에 입장합니다.<br>② 이용자는 자신의 기기에서 입력되는 모든 정보가 같은 방에 연결된 다른 이용자에게 표시될 수 있음을 확인하여야 합니다.<br>③ 서비스는 회원가입, 비밀번호 설정 또는 별도의 본인 인증 절차를 제공하지 않으므로 닉네임만으로 이용자를 식별하지 않습니다.<br>④ 이용자는 자신이 사용 중인 기기와 브라우저가 안전하게 관리되고 있는지 확인하고, 공용 기기를 이용한 뒤에는 브라우저의 기록과 저장 정보를 필요한 범위에서 정리하여야 합니다.'],
+['제25조 (최대 인원과 입장 순서)','① 한 방에 동시에 참여할 수 있는 인원은 방장을 포함하여 최대 5명입니다.<br>② 방의 현재 인원이 최대 인원에 도달한 경우 이후의 입장 요청은 거절될 수 있으며, 기존 이용자가 나간 뒤에 다시 입장할 수 있습니다.<br>③ 같은 시점에 여러 입장 요청이 도착한 경우 방장의 브라우저가 먼저 처리한 요청부터 입장시킬 수 있습니다.<br>④ 방장은 설정 화면에서 2명부터 5명까지의 범위에서 최대 인원을 정할 수 있으며, 이미 참여 중인 이용자 수보다 작은 값으로 변경할 수는 없습니다.<br>⑤ 네트워크 지연으로 인해 화면에 표시되는 인원과 실제 연결 상태가 잠시 다를 수 있으며, 이 경우 방장의 브라우저가 관리하는 상태가 게임 진행의 기준이 됩니다.'],
+['제26조 (방 코드와 초대 링크)','① 방 코드는 임시 게임 공간을 찾기 위한 숫자 식별자일 뿐, 이용자 본인임을 확인하는 인증 수단이 아닙니다.<br>② 이용자는 방 코드를 공개 게시판, 공개 방송, 불특정 다수에게 전달하는 등 원하지 않는 사람이 입장할 가능성이 있는 방식으로 공유하지 않도록 주의하여야 합니다.<br>③ 초대 링크에는 방 코드가 포함될 수 있으므로 이용자는 링크를 전달할 때 수신자와 공유 범위를 확인하여야 합니다.<br>④ 방장이 방을 닫거나 브라우저를 종료하면 같은 코드로 기존 방을 복구할 수 없으며, 필요한 경우 새로운 방을 만들어야 합니다.'],
+['제27조 (그림 및 입력 데이터의 전송)','① 그림은 캔버스에서 발생한 선, 색상, 굵기 및 지우개 동작 등의 형태로 같은 방에 전송될 수 있습니다.<br>② 이용자가 입력한 정답, 채팅, 사용자 지정 제시어는 게임 상태를 동기화하거나 다른 이용자에게 표시하기 위해 같은 방에 전송될 수 있습니다.<br>③ 입력 데이터는 원활한 게임을 위해 글자 수와 형식이 제한될 수 있고, 제한에 맞지 않는 데이터는 표시되지 않거나 일부가 잘릴 수 있습니다.<br>④ 운영자는 P2P 구조상 방 안에서 전송되는 모든 데이터를 실시간으로 확인하거나 개별적으로 삭제할 수 없으므로, 이용자는 공개해도 되는 내용만 입력하여야 합니다.'],
+['제28조 (기기 변경과 저장 기록)','① 승리수와 마지막 닉네임은 이용자의 브라우저 쿠키 또는 로컬 저장소에만 저장되며 계정에 연결되지 않습니다.<br>② 다른 휴대전화, 태블릿, 컴퓨터, 브라우저 프로필 또는 시크릿 창에서 서비스에 접속하면 이전 기록이 보이지 않을 수 있습니다.<br>③ 브라우저의 쿠키 차단, 자동 삭제, 저장 공간 부족, 운영체제 초기화, 보안 프로그램의 정리 등에 따라 기록이 사라질 수 있습니다.<br>④ 운영자는 브라우저에 저장된 기록의 백업, 복원, 이전 또는 동일성 유지를 제공하지 않습니다.'],
+['제29조 (모바일 기기 이용)','① 모바일 이용자는 세로 화면에서도 기본 기능을 사용할 수 있으나, 게임 보드와 도구의 배치가 화면 폭에 따라 자동으로 바뀔 수 있습니다.<br>② 손가락으로 그림을 그릴 때는 브라우저의 페이지 스크롤 대신 캔버스 입력이 우선 처리될 수 있으며, 두 손가락 확대·축소나 브라우저의 뒤로가기 동작은 기기와 브라우저에 따라 다르게 작동할 수 있습니다.<br>③ 전화 수신, 다른 앱으로의 전환, 화면 잠금, 배터리 절약 모드, 메모리 부족 또는 모바일 네트워크 전환으로 인해 연결이 끊기거나 그림이 일부 전송되지 않을 수 있습니다.<br>④ 이용자는 모바일 데이터 사용량과 배터리 소모를 확인하고, 공공장소에서 소리를 재생할 때 주변 사람에게 불편을 주지 않도록 주의하여야 합니다.'],
+['제30조 (게임 진행의 기준)','① 방장의 브라우저는 방 상태, 라운드, 타이머, 점수와 승리자 계산을 우선적으로 관리합니다.<br>② 이용자별 화면에 표시되는 타이머는 네트워크 지연이나 기기 성능에 따라 실제 방장의 타이머와 약간 다를 수 있습니다.<br>③ 방장의 기기가 절전 상태가 되거나 브라우저 탭이 중단되면 진행이 멈출 수 있고, 운영자는 중단된 방의 라운드·점수·그림을 복구하지 않습니다.<br>④ 이용자는 게임 중 고의로 브라우저의 시간을 변경하거나 개발자 도구, 자동화 도구, 변조된 클라이언트 등을 이용하여 결과를 바꾸어서는 안 됩니다.'],
+['제31조 (건전한 게임 문화)','① 이용자는 승패와 무관하게 다른 이용자를 존중하고, 실수한 그림이나 오답을 조롱하거나 반복적으로 비난하지 않아야 합니다.<br>② 방장은 참가자를 초대할 때 연령, 관계, 언어, 게임 규칙을 고려하여 안전하고 편안한 방을 구성하도록 노력하여야 합니다.<br>③ 이용자는 상대방이 불편함을 표시하거나 나가기를 원하는 경우 계속해서 대화를 요구하거나 방해하지 않아야 합니다.<br>④ 운영자는 게임의 재미를 위해 제공되는 모드와 표현이 모든 이용자에게 동일하게 편안하다고 보장하지 않으므로, 불편한 경우 즉시 방을 나가거나 방장에게 모드 변경을 요청할 수 있습니다.'],
+['제32조 (약관 위반 콘텐츠의 처리)','① 운영자는 서비스의 안정성과 이용자 보호를 위해 입력값의 길이 제한, 특정 기능 제한, 연결 종료 등 기술적 조치를 적용할 수 있습니다.<br>② 방장은 자신의 방에서 부적절한 닉네임, 채팅, 그림 또는 제시어를 사용하는 이용자를 내보내거나 게임을 중지할 수 있습니다.<br>③ 운영자는 신고 내용, 화면 캡처, 방 코드, 시각 등 이용자가 자발적으로 제공한 자료를 바탕으로 필요한 안내를 할 수 있으나, P2P 특성상 모든 사실관계를 독립적으로 확인할 수 없을 수 있습니다.<br>④ 긴급하거나 반복적인 악용이 확인되는 경우 운영자는 공개 중개 서버 설정, 서비스 화면, 연결 방식 등 자신이 관리할 수 있는 범위에서 이용 제한 또는 기능 변경을 할 수 있습니다.'],
+['제33조 (약관의 해석과 일부 무효)','① 이 약관의 일부 조항이 관련 법령이나 법원의 판단에 따라 무효 또는 집행 불가능하게 되더라도 나머지 조항의 효력은 가능한 범위에서 유지됩니다.<br>② 조항의 제목은 이해를 돕기 위한 것이며 조항의 의미를 제한하지 않습니다.<br>③ 약관에 정하지 않은 세부 사항은 서비스 화면의 안내, 게임 내 공지 및 관련 법령을 함께 고려하여 합리적으로 해석합니다.<br>④ 한국어 약관과 다른 언어로 제공되는 안내 사이에 차이가 있는 경우, 이용자 보호를 해치지 않는 범위에서 한국어 약관을 우선하여 해석합니다.'],
+['제34조 (시행과 재검토)','① 운영자는 서비스 구조, 외부 라이브러리, 브라우저 정책, 관련 법령 및 이용자 보호 필요성을 고려하여 이 약관을 주기적으로 재검토할 수 있습니다.<br>② 변경된 약관에는 변경 내용과 시행일을 표시하며, 이용자가 변경 사실을 확인할 수 있도록 서비스 화면에 게시합니다.<br>③ 중대한 변경이 이용자에게 불리하게 작용할 수 있는 경우 운영자는 가능한 범위에서 변경 전후의 차이와 적용 시점을 알기 쉽게 안내합니다.<br>④ 이용자는 변경된 약관에 동의하지 않을 경우 서비스 이용을 중단할 수 있으며, 변경 시행 후 서비스를 계속 이용하면 변경 내용에 동의한 것으로 볼 수 있습니다.'],
 ['부칙','이 약관은 2026년 12월 19일부터 시행합니다.']];
 const PRIV=[
 ['1. 총칙','“캐치마인트”(이하 “서비스”)를 운영하는 자회자회(이하 “운영자”)는 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관련 법령을 준수합니다. 이 방침은 서비스에서 어떤 정보가 어떻게 처리되는지를 투명하게 안내하기 위해 마련되었습니다. <b>시행일: 2026년 12월 19일</b>'],
@@ -469,7 +498,7 @@ const PRIV=[
 ['11. 아동의 개인정보','서비스는 회원가입을 받지 않으며 운영자는 아동의 개인정보를 별도로 수집하지 않습니다. 다만 만 14세 미만 아동이 서비스를 이용하는 경우 보호자의 지도 아래 이용하도록 권장하며, 닉네임에 실명 등 본인을 식별할 수 있는 정보를 사용하지 않도록 안내합니다.'],
 ['12. 방침의 변경','이 방침이 변경되는 경우 변경 내용과 시행일을 서비스 화면을 통해 사전에 안내합니다.'],
 ['13. 문의처','개인정보 관련 문의: <b>jihuluckyman@naver.com</b> (운영자: 자회자회)']];
-const HOWTO=`<h2>📖 게임 방법</h2><h3>1. 방 만들기 / 입장</h3><p>닉네임을 정하고 <b>새 방 만들기</b>를 누르면 4자리 방 코드가 생겨요. 친구에게 코드나 초대 링크를 보내 주세요. 친구는 코드를 입력해 입장해요.</p><h3>2. 방 설정</h3><p>방장은 라운드 수, 제한 시간, 최대 인원, 제시어 언어, 선택지 수, 게임 모드, 나만의 제시어를 정할 수 있어요.</p><h3>3. 플레이</h3><ul><li>그리는 사람은 제시어를 고르고 그림으로만 설명해요.</li><li>맞히는 사람은 <b>정답 입력</b>란에 정답을 무제한으로 입력해요. 비슷하면 “비슷했어요!”가 떠요.</li><li><b>채팅</b>란은 정답과 별개로 친구들과 수다를 떠는 곳이에요. 채팅으로 제시어를 알려주면 막혀요.</li><li>정답을 빨리 맞힐수록, 첫 번째로 맞힐수록 점수가 높아요. 힌트 기능은 없어요!</li><li>그림 도구(되돌리기·지우기·건너뛰기)는 그리는 사람만 쓸 수 있어요.</li></ul><h3>4. 승리수</h3><p>게임이 끝났을 때 1등이 되면 승리수가 올라가요. 승리수는 쿠키에 저장되어 쿠키가 지워지면 사라져요.</p><h3>5. 모드</h3><ul>${Object.values(MODES).map(m=>'<li><b>'+m.e+' '+m.n+'</b> — '+m.d+'</li>').join('')}</ul>`;
+const HOWTO=`<h2>📖 게임 방법</h2><h3>1. 방 만들기 / 입장</h3><p>닉네임을 정하고 <b>새 방 만들기</b>를 누르면 4자리 방 코드가 생겨요. 친구에게 코드나 초대 링크를 보내 주세요. 친구는 코드를 입력해 입장해요.</p><h3>2. 방 설정</h3><p>방장은 라운드 수, 제한 시간, 최대 인원, 제시어 언어, 게임 모드를 정할 수 있어요.</p><h3>3. 플레이</h3><ul><li>자신의 차례인 페인터가 제시어를 직접 입력하고 그림으로 설명해요.</li><li>정답 입력란에는 제시어와 완전히 일치하는 답을 입력해야 정답이에요. 비슷한 단어는 인정되지 않아요.</li><li><b>채팅</b>란은 정답과 별개로 친구들과 수다를 떠는 곳이에요. 제시어를 그대로 알려주는 메시지는 제한돼요.</li><li>정답을 빨리 맞힐수록 점수가 높아요. 모드에 따라 점수와 그림 규칙이 달라져요.</li><li>그림 도구(되돌리기·지우기·건너뛰기)는 페인터만 쓸 수 있어요.</li></ul><h3>4. 승리수</h3><p>게임이 끝났을 때 1등이 되면 승리수가 올라가요. 승리수는 쿠키에 저장되어 쿠키가 지워지면 사라져요.</p><h3>5. 모드</h3><ul>${Object.values(MODES).map(m=>'<li><b>'+m.e+' '+m.n+'</b> — '+m.d+'</li>').join('')}</ul>`;
 function renderDoc(title,items,date){return '<h2>'+title+'</h2>'+(date?'<p><b>'+date+'</b></p>':'')+items.map(([h,b])=>b==null?'<h2 style="font-size:21px;margin-top:26px">'+h+'</h2>':'<h3>'+h+'</h3><p>'+b+'</p>').join('')}
 function showModal(content){$('#modalContent').innerHTML=content;$('#modalClose').style.display='';$('#modal').style.display='flex';$('#modal').onclick=e=>{if(e.target===$('#modal'))$('#modal').style.display='none'}}
 $('#termsBtn').onclick=()=>showModal(renderDoc('캐치마인트 서비스 이용약관',TERMS,'시행일: 2026년 12월 19일'));
