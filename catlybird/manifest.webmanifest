@@ -1,0 +1,6 @@
+{
+ "name":"냥새 · Catly Bird","short_name":"냥새","lang":"ko","id":"./","start_url":"./","scope":"./",
+ "display":"standalone","orientation":"any","background_color":"#40b0e0","theme_color":"#247ab1",
+ "description":"날개 달린 고양이와 날아보세요. 냥새 비행과 클릭커가 들어 있는 비수익 팬 게임입니다.",
+ "icons":[{"src":"./icon-192.png","type":"image/png","sizes":"192x192"},{"src":"./icon-512.png","type":"image/png","sizes":"512x512"}]
+}
