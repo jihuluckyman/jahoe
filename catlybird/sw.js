@@ -1,4 +1,4 @@
-const name='catlybird-51696a2c1edd';
+const name='catlybird-a660f00de07f';
 const root=new URL('./',self.location).href;
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-icon.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
