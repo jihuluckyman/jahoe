@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#247ab1">
 <title>냥새 · Catly Bird</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='white' stroke='%23172035' stroke-width='3' d='M13 21L14 4L26 14Q32 12 38 14L50 4L51 21C84 71 -20 71 13 21Z'/%3E%3Cpath stroke='%23172035' fill='none' stroke-width='4' stroke-linecap='round' d='M23 27v1m18-1v1M25 36q3 5 7 0q4 5 7 0'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -147,13 +147,10 @@ body[data-state=click] #clickui,body[data-state=play] #taphelp.shown{display:blo
 @media(max-aspect-ratio:1/1){#action,.side{top:71.5%}#prompt{top:calc(72% + 8vw);font-size:3.8vw}#title{top:26%}#footer{bottom:max(3vh,env(safe-area-inset-bottom))}#score{font-size:16vw;top:5.5vw}}
 @media(max-height:510px){#prompt{display:none}#title{top:22%}#footer .notice{display:none}#footer{bottom:1vh}#dialog{font-size:17px;padding:12px 22px 20px}#dialog h2{font-size:26px;margin:5px 0 8px}.gamebtn{padding:7px;font-size:18px;min-height:38px}.line{padding:7px 0}#score{font-size:14vh}#close{top:9px}#results{width:84vh}}
 @media(max-aspect-ratio:1/1) and (max-height:510px){#results{width:min(86vw,84vh)}}
-#action,#jump{position:absolute;top:73.5%;transform:translate(-50%,-50%);width:min(23vw,18vh);height:min(14vw,9vh);border:solid min(1vw,.6vh) #142444;border-radius:100px;background:linear-gradient(#fff49e,#ffd735 48%,#ffa41b 51%,#ffb129);box-shadow:inset 0 3px #fff9,0 .6vh #142444;font:bold min(5.4vw,4vh) Jua,sans-serif;color:white;-webkit-text-stroke:.17em #142444;paint-order:stroke fill;z-index:2}
-#action{left:calc(50% - min(12.5vw,10vh))}
-#jump{left:calc(50% + min(12.5vw,10vh));background:linear-gradient(#93ffef,#35e4bd 48%,#11b7ac 51%,#19ceae)}
 #menu{--shift:min(36vw,26vh)}
-body:not([data-state=title]) #jump{display:none}
+
 #language,#speed{border:2px solid #142444;border-radius:12px;padding:6px 12px;background:#fff;color:#142444;font:inherit}
-@media(max-aspect-ratio:1/1){#action,#jump{top:71.5%}}
+@media(max-aspect-ratio:1/1){#action{top:71.5%}}
 </style>
 <div id="boot" class="fill"><div><svg viewBox="0 0 250 140" stroke="#142444" stroke-linejoin="round" stroke-linecap="round" fill="#fff" stroke-width="6"><path id="wing" d="M91 49L69 18Q29 21 6 12Q10 28 34 32L18 35Q18 44 44 44L27 48Q30 56 52 55L43 61Q57 70 74 59Z"/><use href="#wing" transform="translate(250) scale(-1 1)"/><path d="M94 47L99 15L118 35H132L151 15L156 47"/><ellipse cx="125" cy="82" rx="54" ry="46"/><path d="M110 60v1M140 60v1" stroke-width="9"/><path d="M123 69l2 2 2-2m-15 4q6 11 13 0q7 11 13 0m-20 6q7 26 14 0" stroke-width="4"/></svg><b>냥새</b><div id="bar" role="progressbar" aria-label="게임 로딩"><div id="fill"></div></div></div></div>
 <div id="overlay" hidden><div id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="close" aria-label="닫기"><svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="white" stroke-width="4.8" stroke-linecap="round"/></svg></button><h2 id="modalTitle"></h2><div id="contents"></div></div></div>
@@ -587,7 +584,7 @@ function addMouth(){
  ball(openJaw,-1,-5.5,46.7,7.7,4.6,1.15,new T.MeshBasicMaterial({color:0xff7d8c}),0,24);
 }
 function express(){
- const open=(mode==='play'&&(jumping?air>0:velocity>515))||mode==='click'&&(hold||popT<.16);smile.visible=!open;openJaw.visible=open;
+ const open=(mode==='play'&&velocity>515)||mode==='click'&&(hold||popT<.16);smile.visible=!open;openJaw.visible=open;
  let a=mode==='click'?sin(36*popT)*exp(-12*popT):0;face.scale.set(1+.14*a,1-.14*a,1);
 }
 const atlas=new Image();atlas.src='atlas.webp';
@@ -918,7 +915,7 @@ function soundPop(){
  tone(195*q,540*q,.43,.108);tone(520*q,1160*q,.19,.066,'sine',.011);tone(127,64,.17,.115);fluff(.081,2450,.047)
 }
 function gameState(state){
- mode=state;document.body.dataset.state=state;$('results').hidden=state!=='over';
+ stopPet();petAt=-10;hearts.length=0;mode=state;document.body.dataset.state=state;$('results').hidden=state!=='over';
  $('score').textContent=points;backTime=-1;$('taphelp').classList.remove('shown');
  $('menu').inert=state!=='title';$('hud').inert=state==='over'||state==='pause';
 }
@@ -929,7 +926,7 @@ function wantsFull(){
  if(isApp||document.fullscreenElement||document.webkitFullscreenElement||matchMedia('(display-mode: standalone)').matches)return;
  let el=document.documentElement;try{let r=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);r?.catch(()=>{})}catch{}
 }
-function home(){jumping=false;best=read('best');$('best').textContent=best;countdown=0;aim=null;endSlime();
+function home(){best=read('best');$('best').textContent=best;countdown=0;endSlime();
  closeDialog();gates=[];drift=dist=0;burst.length=trails.length=0;popT=5;hold=false;shot=null;shakeX=shakeY=0;gameState('title');
  if(song&&!song.paused)song.pause()
 }
@@ -938,7 +935,7 @@ function widthGate(){return min(108,58+W*.04)}
 function rate(){return min(358,157+W*.155)*(1+.24*sat(points/50))}
 function gapSize(){return 332-91*sat(points/38)}
 function actSize(prev){
- const hx=heroX;heroX=jumping?W*.18:min(.285*W,.22*W+100);
+ const hx=heroX;heroX=min(.285*W,.22*W+100);
  let delta=rate()/max(1,gameSpeed);
  if(mode==='play'||mode==='pause'||mode==='fall'){
   for(let g of gates){g.x=heroX+(g.x-hx)*delta;g.width=widthGate()}
@@ -955,12 +952,12 @@ function guide(n){
  const el=$('taphelp');el.classList.toggle('shown',!!tip);
  el.innerHTML=tip?'<svg viewBox="0 0 52 58" fill="white" stroke="#182842" stroke-width="3.5" stroke-linejoin="round"><path d="M15 28V11Q20 4 25 11V23Q30 19 34 25Q39 23 42 29Q48 28 48 35L44 47L40 53H21Q7 42 4 31Q6 24 15 31Z"/><path d="M7 16L3 13M32 13L36 10M28 5L30 1" stroke="white" stroke-linecap="round"/></svg>'+(n===1?'한 번 더 누르면 위로!':'빈틈을 찾아 날아가요'):''
 }
-function start(forceGuide=false,jump=false){
- if(!ready)return;jumping=jump;best=read(jump?'jumpBest':'best');$('best').textContent=best;countdown=0;aim=null;
+function start(forceGuide=false){
+ if(!ready)return;best=read('best');$('best').textContent=best;countdown=0;
  previous=best;trailTime=0;closeDialog();wantsFull();audioStart();runIndex++;shot=null;
  gates=[];burst.length=trails.length=0;points=0;dist=0;popT=5;hold=false;tip=forceGuide||!read('learned')?1:0;
  gameState('play');guide(tip);actSize(W);heroY=510;rot=.04;elapsed=0;perfectAt=-10;launch=0;shakeX=shakeY=0;downTime=0;
- if(jump){guide(0);launch=1;nextStep();lastTime=performance.now();return}
+
  appendGate(true);while(gates.at(-1).x<W+500)appendGate();
  flap(true);lastTime=performance.now();
 }
@@ -971,7 +968,7 @@ function flap(first=false){
  if(!first)sprinkle(heroX-radius()*1.3,heroY+10,3,53,2);
 }
 function pauseRun(){
- if(mode!=='play')return;aim=null;gameState('pause');if(song)song.pause();options(true)
+ if(mode!=='play')return;gameState('pause');if(song)song.pause();options(true)
 }
 function resume(){
  closeDialog();countdown=3;gameState('play');guide(tip);lastTime=performance.now();audioStart()
@@ -981,7 +978,7 @@ function endFlight(){
  gameState('fall');downTime=0;startY=heroY;rot=-.22;velocity=-240;tip=0;
  tone(280,69,.26,.44,'triangle');fluff(.36,641,.16);
  sprinkle(heroX,heroY,low?7:20,204,0);sprinkle(heroX,heroY,8,184,1);
- if(points>best){best=points;write(jumping?'jumpBest':'best',points);$('best').textContent=best}
+ if(points>best){best=points;write('best',points);$('best').textContent=best}
 }
 function physics(d){
  if(mode==='fall'){
@@ -992,7 +989,7 @@ function physics(d){
   return;
  }
  if(mode!=='play')return;
- if(jumping){jumpTick(d);return}
+
  launch+=d;
  if(tip===1&&elapsed>=.41){age+=d;return;}
  d*=tip===2?.82:1;
@@ -1029,7 +1026,12 @@ function pose(){
    yaw=mix(yaw,.27,k);scale=mix(heroScale,radius()/54,k);roll=mix(roll,rot,k);
    flapAngle=mix(flapAngle,.13+.22*sin(t*11)-.81*sin(min(1,age/.24)*PI),k);stun=mode==='fall'||mode==='over';
  }
- if(jumping)x=heroX+travelX*stepScale()*(slide||1);
+
+ if(mode==='title'&&t-petAt<.58){
+   const k=ease(sat(1-(t-petAt)/.58));
+   squint=mix(squint,.1,k);roll-=k*petTilt*.19;y-=10*k;
+   yaw+=k*petTilt*.24;flapAngle-=.15*k;scale*=1+.032*k
+ }
  return {x,y,scale,roll,yaw,flap:flapAngle,squint,stun,t}
 }
 function clicker(){
@@ -1072,7 +1074,7 @@ function changeAudio(){
 function openWeb(link){
  if(native==='android')window.Nyang.open(link);
  else if(native==='windows')window.chrome.webview.postMessage('open:'+link);
- else if(native==='ios')window.webkit.messageHandlers.nyang.postMessage('open:'+link);
+
  else window.open(link,'_blank','noopener,noreferrer')
 }
 let installPrompt=null;
@@ -1084,14 +1086,11 @@ function downloads(){
  function choose(i){
    tabs.forEach((el,j)=>{el.classList.toggle('on',i===j);el.setAttribute('aria-pressed',i===j)});
    if(i===0){$('platform').innerHTML='<p>안타깝지만 웹에서 하십시오</p>';return}
-   let info=['Safari에서 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 선택하세요. 처음에는 온라인에서 아이콘으로 열어 오프라인 저장을 마쳐 주세요.','게임과 음악이 APK에 들어 있어요. 설치하면 첫 실행부터 인터넷 없이 즐길 수 있어요.','압축을 풀고 CatlyBird.exe를 실행하세요. 게임과 음악이 모두 들어 있어 첫 실행부터 오프라인으로 즐길 수 있어요.'][i];
+   let info=['','게임과 음악이 APK에 들어 있어요. 설치하면 첫 실행부터 인터넷 없이 즐길 수 있어요.','압축을 풀고 CatlyBird.exe를 실행하세요. 게임과 음악이 모두 들어 있어 첫 실행부터 오프라인으로 즐길 수 있어요.'][i];
    let link=['', 'Nyangsae.apk','CatlyBird-Windows.zip'][i];
    let base=inBrowser?'./':url;
    $('platform').innerHTML='<p>바로 실행 · 전용 화면 · 오프라인 플레이</p><p>'+info+'</p>'+
-   (i?'<a class="gamebtn" download href="'+base+link+'">'+(i===1?'Android APK 받기':'Windows 64비트 받기')+'</a>':(!inBrowser?action('webios','Safari에서 열기'):'<p>홈 화면에서 열 수 있어요. iPhone용 오프라인 앱을 직접 빌드하려면 Mac과 Xcode가 필요해요.</p><a class="gamebtn cool" href="./CatlyBird-iOS.zip" download>Xcode 프로젝트 받기</a>'))+
-   (false?action('pwa','웹 앱으로 설치','cool'):'');
-   if($('pwa'))$('pwa').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;closeDialog()}};
-   if($('webios'))$('webios').onclick=()=>openWeb(url)
+   '<a class="gamebtn" download href="'+base+link+'">'+(i===1?'Android APK 받기':'Windows 64비트 받기')+'</a>';
  }
  tabs.forEach((el,j)=>el.onclick=()=>choose(j));choose(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?0:/Android/i.test(navigator.userAgent)?1:2)
 }
@@ -1131,7 +1130,7 @@ function share(){
   const uri=shot||(shot=snapshot()),file='CatlyBird-'+points+'-best-'+best+'.png';
   if(native==='android'){window.Nyang.save(uri);return}
   if(native==='windows'){window.chrome.webview.postMessage('save:'+uri);return}
-  if(native==='ios'){window.webkit.messageHandlers.nyang.postMessage('save:'+uri);return}
+
   const a=document.createElement('a');a.href=uri;a.download=file;document.body.append(a);a.click();a.remove();
   if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1||!('download' in a)){
    showDialog('image','내 점수','<img id="preview" alt="게임 오버" src="'+uri+'"><p>이미지를 길게 눌러 저장할 수 있어요.</p>')
@@ -1140,20 +1139,20 @@ function share(){
 }
 function press(){
  if(!ready||modal||mode==='slime')return;
- if(mode==='title'||jumping||countdown)return;
+ if(mode==='title'||countdown)return;
  else if(mode==='play'){if(muted===false&&song.paused)audioStart();flap()}
  else if(mode==='click')pop()
 }
 $('world').addEventListener('pointerdown',e=>{
  if(e.target.closest('button,a')||modal||e.button!==0||!ready)return;
- if(mode==='title')return;if(jumping&&mode==='play'&&!air&&!slide&&!countdown&&!aim){aim={id:e.pointerId,x:e.clientX,y:e.clientY,a:angle};e.preventDefault();return}
+ if(mode==='title')return;
  if(mode==='title'||mode==='play'||mode==='click'){e.preventDefault();press()}
 });
 $('world').addEventListener('click',e=>{if(mode==='title'&&ready&&!modal&&!e.target.closest('button,a'))press()});
 addEventListener('pointerup',()=>hold=false);addEventListener('pointercancel',()=>hold=false);
 $('action').onclick=()=>start();$('pause').onclick=pauseRun;$('sound').onclick=changeAudio;$('settings').onclick=()=>options();
 $('clickmode').onclick=clicker;$('home').onclick=home;$('install').onclick=downloads;
-$('toTitle').onclick=home;$('again').onclick=()=>start(false,jumping);$('share').onclick=share;
+$('toTitle').onclick=home;$('again').onclick=()=>start();$('share').onclick=share;
 $('overlay').onclick=e=>{if(e.target===$('overlay'))cancel()};$('close').onclick=cancel;
 if(isApp){
  $('install').querySelector('span').textContent='웹으로 플레이';$('install').setAttribute('aria-label','웹으로 플레이');
@@ -1177,7 +1176,7 @@ function applyQuality(){
  if(ready)render()
 }
 function render(){
- const p=pose();scenery();dusk();drawStage(p);effects(p);if(jumping)jumpArt();
+ const p=pose();scenery();dusk();drawStage(p);effects(p);if(mode==='title')petHearts();
  else if(mode==='play'&&!countdown&&elapsed-perfectAt<.85){
   const u=(elapsed-perfectAt)/.85;
   fx.save();fx.globalAlpha=min(1,(1-u)*3);
@@ -1196,7 +1195,7 @@ function tick(now){
  let diff=lastTime?(now-lastTime)*.001:1/60;
  if(diff<.0015)return;
  lastTime=now;
- dt=min(.055,diff);if(countdown){countdown=max(0,countdown-dt);render();return}if(!jumping&&['play','fall'].includes(mode))dt*=speed;t+=dt;popT+=dt;
+ dt=min(.055,diff);if(countdown){countdown=max(0,countdown-dt);render();return}if(['play','fall'].includes(mode))dt*=speed;t+=dt;popT+=dt;
  if(!low&&gl&&!ctx2&&diff<.2){
    frameTotal+=diff;frames++;
    if(frameTotal>=1.25){
@@ -1217,7 +1216,7 @@ async function boot(){
  const progress=x=>{$('fill').style.width=x+'%';$('bar').setAttribute('aria-valuenow',x)};
  song=new Audio();song.preload='none';song.loop=true;audioUpdate();
  const waitImg=img=>img.decode?img.decode().catch(()=>{}):Promise.resolve();
- progress(15);await Promise.all([waitImg(bg),Promise.all([waitImg(island),waitImg(atlas),waitImg(palms[0])]),document.fonts.load('24px Jua').catch(()=>{})].map(async p=>{await p;progress(15+(++load)*17)}));
+ progress(15);await Promise.all([waitImg(bg),Promise.all([waitImg(atlas),waitImg(palms[0])]),document.fonts.load('24px Jua').catch(()=>{})].map(async p=>{await p;progress(15+(++load)*17)}));
  await new Promise(r=>requestAnimationFrame(r));setup();quality=low?.6:1;size();progress(84);render();
  await new Promise(r=>requestAnimationFrame(r));progress(100);
  setTimeout(()=>{ready=true;gameState('title');$('boot').style.opacity=0;$('boot').style.pointerEvents='none';requestAnimationFrame(tick);setTimeout(()=>$('boot').remove(),430)},190);
@@ -1226,7 +1225,7 @@ let lang=['ko','en','ja'][read('lang')-1]||'ko',speed=read('speed')===2?2:1;
 const words=`냥새|Catly Bird|ニャンバード
 게임 로딩|Loading|読み込み中
 게임 시작|Start|スタート
-점프|Jump|ジャンプ
+
 PLAY|Fly|飛ぶ
 언어|Language|言語
 비행 속도|Flight speed|飛行速度
@@ -1250,7 +1249,7 @@ ${message}|Character © PONOS. This is an unofficial, non-commercial fan game.|�
 튜토리얼 다시 보기|Replay tutorial|遊び方を見る
 한 번 더 누르면 위로!|Tap again to fly up!|もう一度タップで上昇！
 빈틈을 찾아 날아가요|Fly through the gap!|すき間を通ろう！
-드래그로 각도 조절 · 놓으면 점프|Drag to aim · Release to jump|ドラッグで角度を調整・離してジャンプ
+
 고양이를 톡톡 눌러봐!|Tap the cat!|ネコをタップ！
 꾹 눌러 봐!|Press and hold!|長押ししてね！
 톡톡!|Tap tap!|トントン！
@@ -1293,64 +1292,17 @@ function translate(root){
 }
 function localize(){document.documentElement.lang=lang;document.title=tr('냥새');$('world').setAttribute('aria-label',tr('냥새'));translate(document.body)}
 new MutationObserver(ms=>{for(let m of ms)if(m.type==='attributes')translate(m.target);else for(let n of m.addedNodes)translate(n)}).observe(document.body,{subtree:true,childList:true,attributeFilter:['aria-label','title'],attributes:true});
-$('action').textContent='PLAY';$('action').insertAdjacentHTML('afterend','<button id="jump">점프</button>');
+
 $('prompt').remove();
-$('jump').onclick=()=>start(false,true);
+
 localize();
 function preferences(){
- $('contents').insertAdjacentHTML('afterbegin','<div class="line">언어<select id="language" aria-label="언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>'+(jumping?'':'<div class="line">비행 속도<button id="speed">'+speed+'×</button></div>'));
+ $('contents').insertAdjacentHTML('afterbegin','<div class="line">언어<select id="language" aria-label="언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>'+('<div class="line">비행 속도<button id="speed">'+speed+'×</button></div>'));
  $('language').value=lang;$('language').onchange=e=>{lang=e.target.value;write('lang',['ko','en','ja'].indexOf(lang)+1);localize()};
  if($('speed'))$('speed').onclick=()=>{speed=3-speed;write('speed',speed);$('speed').textContent=speed+'×'}
 }
-let jumping=false,countdown=0,aim=null,angle=55,air=0,travelX=0,target=0,ledge=0,slide=0;
-function nextStep(){
- let level=sat(points/35);target=.69+Math.random()*(.17+.11*level);ledge=.145-.078*level;
- angle=59;air=travelX=slide=0;heroY=630;rot=velocity=0
-}
-function stepScale(){return min(520,W*.65)}
-function jumpTick(d){
- age+=d;elapsed+=d;
- if(slide){slide=max(0,slide-d*4);if(!slide)nextStep();return}
- if(!air)return;
- air+=d;let a=angle*PI/180,u=air/.86;
- travelX=2*u*cos(a);heroY=630+stepScale()*2*u*(u-sin(a));rot=.35*(sin(a)-2*u);
- if(u>=sin(a)){
- if(abs(sin(2*a)-target)<=ledge){
- travelX=target;slide=1;heroY=630;rot=0;air=0;points++;$('score').textContent=points;
- sprinkle(heroX+target*stepScale(),650,low?4:16,140,1);tone(690,1140,.18,.17)
- }else if(heroY>950)endFlight()
- }
-}
-const island=new Image();island.src='platform.webp';
-function jumpArt(){
- const D=stepScale(),y=630+radius()*.85;
- fx.save();fx.translate(heroX-(slide?target*(1-slide)*D:0),y);
- for(let [x,w] of [[0,.15],[target,ledge]]){
- let h=D*w;
- if(island.naturalWidth){
- let height=max(47,h*1.23);
- fx.drawImage(island,x*D-h,-height*.22,h*2,height);
- continue
- }
- let g=fx.createLinearGradient(0,0,0,56);
- g.addColorStop(0,'#fff4bc');g.addColorStop(.2,'#ffb13d');g.addColorStop(1,'#b43e50');
- fx.fillStyle=g;fx.strokeStyle='#172342';fx.lineWidth=4;fx.beginPath();fx.roundRect(x*D-h,0,2*h,49,13);fx.fill();fx.stroke();
- fx.fillStyle='#75ffdf';fx.beginPath();fx.roundRect(x*D-h,-4,2*h,16,8);fx.fill();fx.stroke()
- }
- if(!air&&!slide&&mode==='play'){
- let a=angle*PI/180;
- fx.save();fx.translate(0,-radius()*.85);fx.rotate(-a);fx.translate(radius()*2.55,0);
- fx.lineJoin='round';fx.lineWidth=4;fx.strokeStyle='#142444';fx.fillStyle='#fff';
- fx.beginPath();fx.moveTo(0,-4);fx.lineTo(36,-4);fx.lineTo(36,-13);fx.lineTo(56,0);fx.lineTo(36,13);fx.lineTo(36,4);fx.lineTo(0,4);fx.closePath();fx.stroke();fx.fill();fx.restore();
- if(points===0)caption(tr('드래그로 각도 조절 · 놓으면 점프'),W/2-heroX,155,min(31,W/18))
- }
- fx.restore()
-}
+let countdown=0;
 function caption(str,x,y,size){fx.save();fx.font='bold '+size+'px Jua,sans-serif';fx.textAlign='center';fx.strokeStyle='#142444';fx.lineWidth=size*.17;fx.lineJoin='round';fx.strokeText(str,x,y,size*17);fx.fillStyle='white';fx.fillText(str,x,y,size*17);fx.restore()}
-function steer(e){if(aim?.id===e.pointerId)angle=Math.round(max(14,min(82,aim.a+(aim.y-e.clientY+aim.x-e.clientX)*85/min(sw,sh))))}
-addEventListener('pointermove',steer);
-addEventListener('pointercancel',()=>aim=null);
-addEventListener('pointerup',e=>{if(aim?.id!==e.pointerId)return;steer(e);aim=null;if(mode==='play'&&jumping){air=.00001;age=0;tone(380,820,.15,.16)}});
 const night=document.createElement('canvas');stage.before(night);night.style.pointerEvents='none';
 function dusk(){
  let k=['play','pause','over','fall'].includes(mode)?sat(points/32):0;
@@ -1361,6 +1313,40 @@ function dusk(){
  for(let i=0;i<(low?60:190);i++){c.fillStyle=i%2?'#ffdb88':'white';c.globalAlpha=.62+.35*sin(i+t*2);c.fillRect(i*157.4%W,i%2?610+i*31%110:i*71%480,i%2?5:2,2)}c.globalAlpha=1
 }
 
+let petPointer=null,petAt=-10,petTilt=0,lastHeart=-10;
+const hearts=[];
+function stopPet(){petPointer=null}
+function petLocation(e){
+ const p=pose(),x=e.clientX/sc,y=e.clientY/sc;
+ const dx=(x-p.x)/p.scale,dy=(y-p.y)/p.scale;
+ if((dx/60)**2+(dy/58)**2<=1)return {x,y,dx}
+}
+$('world').addEventListener('pointerdown',e=>{
+ if(!ready||modal||mode!=='title'||e.button!==0||!e.isPrimary||e.target.closest('button,a'))return;
+ const pos=petLocation(e);if(!pos)return;
+ petPointer={id:e.pointerId,...pos};
+ $('world').setPointerCapture(e.pointerId);e.preventDefault();
+});
+addEventListener('pointermove',e=>{
+ if(!petPointer||petPointer.id!==e.pointerId||mode!=='title'||modal)return;
+ const pos=petLocation(e);if(!pos)return;
+ if(Math.hypot(pos.x-petPointer.x,pos.y-petPointer.y)<5)return;
+ Object.assign(petPointer,pos);petAt=t;petTilt=pos.dx/60;
+ if(t-lastHeart>(low?.36:.21)){
+  lastHeart=t;hearts.push({born:t,x:pos.x,y:pos.y-25,spin:rand()-.5});
+ }
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])addEventListener(event,e=>{if(e.pointerId===petPointer?.id)stopPet()});
+addEventListener('blur',stopPet);
+function petHearts(){
+ while(hearts.length&&t-hearts[0].born>.86)hearts.shift();
+ for(const h of hearts){
+  const u=(t-h.born)/.86,r=min(15,W*.025)*min(1,u*7+.25);
+  fx.save();fx.translate(h.x+h.spin*60*u,h.y-104*u);fx.rotate(h.spin*.6);fx.scale(r,r);
+  fx.globalAlpha=min(1,(1-u)*3);fx.fillStyle='#ff577e';fx.strokeStyle='#fff6ee';fx.lineWidth=.18;
+  fx.beginPath();fx.moveTo(0,.84);fx.bezierCurveTo(-1.85,-.32,-.6,-1.42,0,-.65);fx.bezierCurveTo(.6,-1.42,1.85,-.32,0,.84);fx.fill();fx.stroke();fx.restore()
+ }
+}
 boot();
 
 })();
