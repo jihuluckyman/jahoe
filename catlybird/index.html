@@ -402,7 +402,7 @@ const milky=new T.ShaderMaterial({
    gl_FragColor=vec4(shade,1.);
  }`
 });
-const gold=milky.clone();gold.fragmentShader=gold.fragmentShader.replace('vec4(shade,1.)','vec4(shade*vec3(1.16,.73,.13),1.)');
+
 const black=new T.MeshBasicMaterial({color:0x111321}),gleam=new T.MeshBasicMaterial({color:0xfffef6});
 function put(g,geo,material,x=0,y=0,z=0,stroke=0){
  const mesh=new T.Mesh(geo,material);mesh.position.set(x,y,z);g.add(mesh);
@@ -561,8 +561,8 @@ function fly(pose){
  cat.scale.setScalar(scale);
  face.rotation.z=cos(2.1*t)*.035;
  for(let {pivot,s,bones} of wingParts){
-   const won=points>previous&&['play','fall','over','pause'].includes(mode);
-   if(!!pivot.userData.gold!==won){pivot.userData.gold=won;pivot.traverse(o=>{if(o.material===milky||o.material===gold)o.material=won?gold:milky})}
+
+
    pivot.rotation.z=s*flap;
    pivot.rotation.y=s*(.12+.23*sin(flap*2));
    for(let i=0;i<bones.length;i++)bones[i].rotation.z=.023*i*(flap-.12)+.033*sin(t*8-i*.28);
@@ -875,6 +875,7 @@ $('jellyGo').onclick=()=>{wantsFull();audioStart();gameState('slime');$('jsound'
 const read=(k,d=0)=>{try{return Number(localStorage.getItem('nyangsae.'+k))||d}catch{return d}},write=(k,v)=>{try{localStorage.setItem('nyangsae.'+k,v)}catch{}};
 const url='https://jahoe.win/catlybird/',native='web',installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,isApp=native!=='web'||installed,inBrowser=/^https?:$/.test(location.protocol);
 let mode='title',ready=false,muted=!!read('mute'),low=!!read('low'),best=read('best'),points=0,pops=read('pops'),modal='',song=null,soundContext=null,master,noise;
+let perfectAt=-10;
 let gates=[],heroX=0,heroY=0,velocity=0,rot=0,elapsed=0,downTime=0,startY=0,age=2,tip=0,nextGap=0,trailTime=0,gameSpeed=0,launch=0,lastTime=0,slow=0,fast=0,frames=0,frameTotal=0;
 let popT=4,hold=false,side=1,combo=0,shot=null,previous=0,timer=0,flash=0,runIndex=0;
 const message='캐릭터 저작권은 PONOS에 있습니다. 이 게임은 수익을 창출하지 않는 비공식 팬 게임입니다.';
@@ -958,7 +959,7 @@ function start(forceGuide=false,jump=false){
  if(!ready)return;jumping=jump;best=read(jump?'jumpBest':'best');$('best').textContent=best;countdown=0;aim=null;
  previous=best;trailTime=0;closeDialog();wantsFull();audioStart();runIndex++;shot=null;
  gates=[];burst.length=trails.length=0;points=0;dist=0;popT=5;hold=false;tip=forceGuide||!read('learned')?1:0;
- gameState('play');guide(tip);actSize(W);heroY=510;rot=.04;elapsed=0;launch=0;shakeX=shakeY=0;downTime=0;
+ gameState('play');guide(tip);actSize(W);heroY=510;rot=.04;elapsed=0;perfectAt=-10;launch=0;shakeX=shakeY=0;downTime=0;
  if(jump){guide(0);launch=1;nextStep();lastTime=performance.now();return}
  appendGate(true);while(gates.at(-1).x<W+500)appendGate();
  flap(true);lastTime=performance.now();
@@ -1004,6 +1005,8 @@ function physics(d){
  for(let g of gates){
    g.x-=travel;const dx=abs(g.x-heroX)-g.width*.49,dy=g.gap*.5-abs(heroY-g.y);
    if(dx<rx&&dy<ry&&pow(max(0,dx)/rx,2)+pow(max(0,dy)/ry,2)<1){endFlight();return}
+   if(dx<=0&&dy<ry+23)g.closePass=true;
+   if(g.closePass&&g.passed&&dx>=rx){perfectAt=elapsed;g.closePass=false}
    if(!g.passed&&g.x<heroX){
      if(dy<ry+23)sprinkle(heroX,heroY+(heroY>g.y?ry:-ry),low?3:14,215,2);g.passed=true;points++;$('score').textContent=points;
      $('score').animate?.([{scale:'1.26'},{scale:'1'}],{duration:200,easing:'ease-out'});
@@ -1098,7 +1101,7 @@ function paintCard(){
  const box=(x,y,w,h,r,fill,line=0)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(line){c.lineWidth=line;c.strokeStyle=ink;c.stroke()}};
  function gradient(a,b,y,h){let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
  function text(str,x,y,size,color,stroke=0){
-   str=tr(str);if(str==='GAME OVER'&&lang==='ko')str='게임 오버';c.font=size+'px Jua, Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=stroke;
+   str=tr(str);c.font=size+'px Jua, Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=stroke;
    if(stroke)c.strokeText(str,x,y);c.fillStyle=color;c.fillText(str,x,y)
  }
  box(16,34,468,466,47,ink);box(16,26,468,465,47,'#efc48e',8);box(21,30,458,448,41,gradient('#fffdf5','#fff1de',23,452));
@@ -1174,7 +1177,13 @@ function applyQuality(){
  if(ready)render()
 }
 function render(){
- const p=pose();scenery();dusk();drawStage(p);effects(p);if(jumping)jumpArt();if(countdown)caption(Math.ceil(countdown),W/2,440,110);
+ const p=pose();scenery();dusk();drawStage(p);effects(p);if(jumping)jumpArt();
+ else if(mode==='play'&&!countdown&&elapsed-perfectAt<.85){
+  const u=(elapsed-perfectAt)/.85;
+  fx.save();fx.globalAlpha=min(1,(1-u)*3);
+  caption('PERFECT',max(65,heroX),max(65,heroY-49-u*26),min(25,W*.05));fx.restore()
+ }
+ if(countdown)caption(Math.ceil(countdown),W/2,440,110);
  if(tip&&mode==='play'&&gates[0]&&gates[0].x>heroX+38){
  const g=gates[0];fx.save();fx.lineWidth=4;fx.strokeStyle='#ffffffc0';fx.setLineDash([6,12]);fx.lineCap='round';fx.lineDashOffset=-t*58;
  fx.beginPath();fx.moveTo(heroX+radius()*2.2,heroY);fx.quadraticCurveTo((heroX+g.x)/2,heroY-35,g.x,g.y);fx.stroke();fx.restore();
@@ -1213,12 +1222,12 @@ async function boot(){
  await new Promise(r=>requestAnimationFrame(r));progress(100);
  setTimeout(()=>{ready=true;gameState('title');$('boot').style.opacity=0;$('boot').style.pointerEvents='none';requestAnimationFrame(tick);setTimeout(()=>$('boot').remove(),430)},190);
 }
-let lang=['ko','en','ja'][read('lang')-1]||(['ko','ja'].includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):'en'),speed=read('speed')===2?2:1;
+let lang=['ko','en','ja'][read('lang')-1]||'ko',speed=read('speed')===2?2:1;
 const words=`냥새|Catly Bird|ニャンバード
 게임 로딩|Loading|読み込み中
 게임 시작|Start|スタート
 점프|Jump|ジャンプ
-시작|Fly|飛ぶ
+PLAY|Fly|飛ぶ
 언어|Language|言語
 비행 속도|Flight speed|飛行速度
 앱 다운로드|Get app|アプリ
@@ -1284,7 +1293,7 @@ function translate(root){
 }
 function localize(){document.documentElement.lang=lang;document.title=tr('냥새');$('world').setAttribute('aria-label',tr('냥새'));translate(document.body)}
 new MutationObserver(ms=>{for(let m of ms)if(m.type==='attributes')translate(m.target);else for(let n of m.addedNodes)translate(n)}).observe(document.body,{subtree:true,childList:true,attributeFilter:['aria-label','title'],attributes:true});
-$('action').textContent='시작';$('action').insertAdjacentHTML('afterend','<button id="jump">점프</button>');
+$('action').textContent='PLAY';$('action').insertAdjacentHTML('afterend','<button id="jump">점프</button>');
 $('prompt').remove();
 $('jump').onclick=()=>start(false,true);
 localize();
@@ -1330,8 +1339,9 @@ function jumpArt(){
  }
  if(!air&&!slide&&mode==='play'){
  let a=angle*PI/180;
- for(let i=1;i<=13;i++){let u=sin(a)*i/13;fx.fillStyle='#fff';fx.beginPath();fx.arc(2*u*cos(a)*D,2*u*(u-sin(a))*D-radius(),i===13?7:3,0,TAU);fx.fill();fx.strokeStyle='#13244899';fx.lineWidth=1;fx.stroke()}
- caption(angle+'°',W/2-heroX, -370,32);
+ fx.save();fx.translate(0,-radius()*.85);fx.rotate(-a);fx.translate(radius()*2.55,0);
+ fx.lineJoin='round';fx.lineWidth=4;fx.strokeStyle='#142444';fx.fillStyle='#fff';
+ fx.beginPath();fx.moveTo(0,-4);fx.lineTo(36,-4);fx.lineTo(36,-13);fx.lineTo(56,0);fx.lineTo(36,13);fx.lineTo(36,4);fx.lineTo(0,4);fx.closePath();fx.stroke();fx.fill();fx.restore();
  if(points===0)caption(tr('드래그로 각도 조절 · 놓으면 점프'),W/2-heroX,155,min(31,W/18))
  }
  fx.restore()
