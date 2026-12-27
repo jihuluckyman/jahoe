@@ -151,6 +151,14 @@ body[data-state=click] #clickui,body[data-state=play] #taphelp.shown{display:blo
 
 #language,#speed{border:2px solid #142444;border-radius:12px;padding:6px 12px;background:#fff;color:#142444;font:inherit}
 @media(max-aspect-ratio:1/1){#action{top:71.5%}}
+#cycleLang{width:var(--diam);flex-shrink:0}
+body:not([data-state=title]) #cycleLang{display:none}
+@media(max-width:460px){
+ body[data-state=title] #hud{--pad:3vw;gap:1.4vw;--diam:clamp(34px,11vw,44px)}
+ body[data-state=title] #jellyGo{width:var(--diam);padding:0;justify-content:center;font-size:0}
+ body[data-state=title] #jellyGo svg{display:block;width:65%;height:65%}
+ body[data-state=title] #trophy{font-size:calc(var(--diam)*.5)}
+}
 </style>
 <div id="boot" class="fill"><div><svg viewBox="0 0 250 140" stroke="#142444" stroke-linejoin="round" stroke-linecap="round" fill="#fff" stroke-width="6"><path id="wing" d="M91 49L69 18Q29 21 6 12Q10 28 34 32L18 35Q18 44 44 44L27 48Q30 56 52 55L43 61Q57 70 74 59Z"/><use href="#wing" transform="translate(250) scale(-1 1)"/><path d="M94 47L99 15L118 35H132L151 15L156 47"/><ellipse cx="125" cy="82" rx="54" ry="46"/><path d="M110 60v1M140 60v1" stroke-width="9"/><path d="M123 69l2 2 2-2m-15 4q6 11 13 0q7 11 13 0m-20 6q7 26 14 0" stroke-width="4"/></svg><b>냥새</b><div id="bar" role="progressbar" aria-label="게임 로딩"><div id="fill"></div></div></div></div>
 <div id="overlay" hidden><div id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="close" aria-label="닫기"><svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="white" stroke-width="4.8" stroke-linecap="round"/></svg></button><h2 id="modalTitle"></h2><div id="contents"></div></div></div>
@@ -193,7 +201,8 @@ body[data-state=slime] #jelly{display:grid;justify-items:center;align-items:cent
    </div>
    <button id="home" class="huditem" aria-label="첫 화면"><svg viewBox="0 0 32 32" fill="white"><path d="M2 15L14 4Q16 2 18 4L30 15Q31 18 27 18V27Q27 29 25 29H20V20H12V29H7Q5 29 5 27V18Q1 18 2 15Z"/></svg></button>
    <button id="sound" class="huditem" data-off="false" aria-label="소리 끄기"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M3 12Q3 10 5 10H9L15 5Q17 3.5 17 6V26Q17 28.5 15 27L9 22H5Q3 22 3 20Z" fill="white" stroke-width="1.5"/><path id="waves" d="M22 11Q26 16 22 21M26 6Q34 16 26 26"/><path id="cross" d="M22 12L30 20M30 12L22 20"/></svg></button>
-   <button id="settings" aria-label="설정" class="huditem"><svg viewBox="0 0 32 32" fill="none" stroke="#fff"><circle cx="16" cy="16" r="9" stroke-width="6"/><path d="M16 2V6M16 26V30M2 16H6M26 16H30M6 6L9 9M23 23L26 26M6 26L9 23M23 9L26 6" stroke-width="5.5" stroke-linecap="round"/></svg></button><button id="pause" class="huditem" aria-label="일시 정지"><svg viewBox="0 0 32 32" fill="white"><rect x="6" y="4" width="7.5" height="24" rx="2.5"/><rect x="18.5" y="4" width="7.5" height="24" rx="2.5"/></svg></button>
+   <button id="cycleLang" class="huditem" aria-label="언어"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M4 12H28M4 20H28"/></svg></button>
+<button id="settings" aria-label="설정" class="huditem"><svg viewBox="0 0 32 32" fill="none" stroke="#fff"><circle cx="16" cy="16" r="9" stroke-width="6"/><path d="M16 2V6M16 26V30M2 16H6M26 16H30M6 6L9 9M23 23L26 26M6 26L9 23M23 9L26 6" stroke-width="5.5" stroke-linecap="round"/></svg></button><button id="pause" class="huditem" aria-label="일시 정지"><svg viewBox="0 0 32 32" fill="white"><rect x="6" y="4" width="7.5" height="24" rx="2.5"/><rect x="18.5" y="4" width="7.5" height="24" rx="2.5"/></svg></button>
   </div>
   <div id="score">0</div>
   <div id="taphelp"></div>
@@ -879,6 +888,10 @@ const message='캐릭터 저작권은 PONOS에 있습니다. 이 게임은 수�
 const bg=$('horizon'),menu=$('menu'),sound=$('sound');
 $('best').textContent=best;
 function notify(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2100)}
+function unlockMenuMusic(e){
+ if(ready&&mode==='title'&&!document.hidden&&!muted&&!e.target.closest?.('#sound,#audioToggle')&&(song.paused||soundContext?.state!=='running'))audioStart()
+}
+for(const event of ['pointerdown','pointerup','keydown','click'])document.addEventListener(event,unlockMenuMusic,true);
 function audioStart(){
  if(muted)return;if(!song.getAttribute('src'))song.src=musicURL;
  try{
@@ -928,7 +941,7 @@ function wantsFull(){
 }
 function home(){best=read('best');$('best').textContent=best;countdown=0;endSlime();
  closeDialog();gates=[];drift=dist=0;burst.length=trails.length=0;popT=5;hold=false;shot=null;shakeX=shakeY=0;gameState('title');
- if(song&&!song.paused)song.pause()
+ if(!document.hidden)audioStart()
 }
 function radius(){return min(28,18+W*.011)}
 function widthGate(){return min(108,58+W*.04)}
@@ -1170,7 +1183,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowUp')hold=false});
 addEventListener('resize',()=>{if(ready){shot=null;size();if(mode==='over'||modal)render()}});
-document.addEventListener('visibilitychange',()=>{lastTime=0;hold=false;if(document.hidden){if(mode==='play')pauseRun();if(song)song.pause()}else if(mode==='click'||mode==='over')audioStart()});
+document.addEventListener('visibilitychange',()=>{lastTime=0;hold=false;if(document.hidden){if(mode==='play')pauseRun();if(song)song.pause()}else if(ready&&['title','click','over','slime'].includes(mode))audioStart()});
 function applyQuality(){
  quality=low?.6:1;fast=slow=frames=frameTotal=0;resolution();backTime=-1;burst.length=trails.length=0;
  if(ready)render()
@@ -1219,7 +1232,7 @@ async function boot(){
  progress(15);await Promise.all([waitImg(bg),Promise.all([waitImg(atlas),waitImg(palms[0])]),document.fonts.load('24px Jua').catch(()=>{})].map(async p=>{await p;progress(15+(++load)*17)}));
  await new Promise(r=>requestAnimationFrame(r));setup();quality=low?.6:1;size();progress(84);render();
  await new Promise(r=>requestAnimationFrame(r));progress(100);
- setTimeout(()=>{ready=true;gameState('title');$('boot').style.opacity=0;$('boot').style.pointerEvents='none';requestAnimationFrame(tick);setTimeout(()=>$('boot').remove(),430)},190);
+ setTimeout(()=>{ready=true;gameState('title');if(!document.hidden)audioStart();$('boot').style.opacity=0;$('boot').style.pointerEvents='none';requestAnimationFrame(tick);setTimeout(()=>$('boot').remove(),430)},190);
 }
 let lang=['ko','en','ja'][read('lang')-1]||'ko',speed=read('speed')===2?2:1;
 const words=`냥새|Catly Bird|ニャンバード
@@ -1294,11 +1307,20 @@ function localize(){document.documentElement.lang=lang;document.title=tr('냥새
 new MutationObserver(ms=>{for(let m of ms)if(m.type==='attributes')translate(m.target);else for(let n of m.addedNodes)translate(n)}).observe(document.body,{subtree:true,childList:true,attributeFilter:['aria-label','title'],attributes:true});
 
 $('prompt').remove();
+$('jellyGo').setAttribute('aria-label','슬라임');
+const languages=['ko','en','ja'];
+function selectLanguage(value){
+ lang=value;write('lang',languages.indexOf(lang)+1);localize()
+}
+$('cycleLang').onclick=()=>{
+ selectLanguage(languages[(languages.indexOf(lang)+1)%3]);
+ notify({ko:'한국어',en:'English',ja:'日本語'}[lang])
+};
 
 localize();
 function preferences(){
  $('contents').insertAdjacentHTML('afterbegin','<div class="line">언어<select id="language" aria-label="언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>'+('<div class="line">비행 속도<button id="speed">'+speed+'×</button></div>'));
- $('language').value=lang;$('language').onchange=e=>{lang=e.target.value;write('lang',['ko','en','ja'].indexOf(lang)+1);localize()};
+ $('language').value=lang;$('language').onchange=e=>selectLanguage(e.target.value);
  if($('speed'))$('speed').onclick=()=>{speed=3-speed;write('speed',speed);$('speed').textContent=speed+'×'}
 }
 let countdown=0;
