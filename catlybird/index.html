@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#247ab1">
-<title>냥새 · Catly Bird</title>
+<title>냥새 (CatlyBird) - 자회자회의 무료 고양이 웹게임</title>
+<meta name="description" content="자회자회(Jahoe)가 개발한 냥새(CatlyBird)는 귀여운 고양이와 함께 장애물을 피하며 최고 기록에 도전하는 무료 웹게임입니다.">
+<meta name="keywords" content="자회자회, jahoe, 자회, 자회자회게임, 자회게임, 냥새, catlybird, 자회자회 게임, 자회 게임, 냥새 게임, jahoe.win, 고양이 게임, 무료 웹게임, 브라우저 게임">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='white' stroke='%23172035' stroke-width='3' d='M13 21L14 4L26 14Q32 12 38 14L50 4L51 21C84 71 -20 71 13 21Z'/%3E%3Cpath stroke='%23172035' fill='none' stroke-width='4' stroke-linecap='round' d='M23 27v1m18-1v1M25 36q3 5 7 0q4 5 7 0'/%3E%3C/svg%3E">
 <style>
@@ -1319,7 +1321,7 @@ function translate(root){
  for(let a of ['aria-label','title']){let x=root.getAttribute(a);if(x&&tr(x)!==x)root.setAttribute(a,tr(x))}
  for(let n of root.childNodes)translate(n)
 }
-function localize(){document.documentElement.lang=lang;document.title=tr('냥새');$('world').setAttribute('aria-label',tr('냥새'));translate(document.body)}
+function localize(){document.documentElement.lang=lang;if(native!=='web')document.title=tr('냥새');$('world').setAttribute('aria-label',tr('냥새'));translate(document.body)}
 new MutationObserver(ms=>{for(let m of ms)if(m.type==='attributes')translate(m.target);else for(let n of m.addedNodes)translate(n)}).observe(document.body,{subtree:true,childList:true,attributeFilter:['aria-label','title'],attributes:true});
 
 $('prompt').remove();
