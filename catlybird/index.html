@@ -934,7 +934,9 @@ function gameState(state){
 }
 let fullPC=false;function setPC(v){fullPC=v;window.chrome.webview.postMessage(v?'full':'exit')}
 window.nyangSaveError=()=>notify('점수 이미지를 저장하지 못했어요');
-function wantsFull(){
+const manualFull=native==='web'&&!isApp&&/Android/i.test(navigator.userAgent);
+function wantsFull(explicit=false){
+ if(manualFull&&!explicit)return;
  if(native==='windows'){setPC(true);return}
  if(isApp||document.fullscreenElement||document.webkitFullscreenElement||matchMedia('(display-mode: standalone)').matches)return;
  let el=document.documentElement;try{let r=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);r?.catch(()=>{})}catch{}
@@ -1074,12 +1076,20 @@ function options(paused=false){
  '<div class="line">저품질 모드<button aria-label="저품질 모드" role="switch" aria-checked="'+low+'" class="toggle" id="light"></button></div><div class="line">게임 소리<button aria-label="게임 소리" role="switch" aria-checked="'+!muted+'" class="toggle" id="audioToggle"></button></div>'+
  (paused?action('quit','시작 화면으로','cool'):mode==='title'?action('learn','튜토리얼 다시 보기','cool'):action('quit','시작 화면으로','cool'))+
  '<p class="notice">'+message+'</p>');
- preferences();$('light').onclick=()=>{low=!low;write('low',+low);$('light').setAttribute('aria-checked',low);applyQuality()};
+ preferences();
+ if(manualFull&&document.fullscreenEnabled){
+  $('contents').insertAdjacentHTML('afterbegin','<div class="line">전체 화면<button class="toggle" id="fullToggle" role="switch" aria-label="전체 화면"></button></div>');
+  syncFullscreen();
+  $('fullToggle').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(syncFullscreen);else wantsFull(true)};
+ }
+ $('light').onclick=()=>{low=!low;write('low',+low);$('light').setAttribute('aria-checked',low);applyQuality()};
  $('audioToggle').onclick=()=>{changeAudio();$('audioToggle').setAttribute('aria-checked',!muted)};
  if($('continue'))$('continue').onclick=resume;
  if($('quit'))$('quit').onclick=home;
  if($('learn'))$('learn').onclick=()=>start(true);
 }
+function syncFullscreen(){$('fullToggle')?.setAttribute('aria-checked',String(!!document.fullscreenElement))}
+document.addEventListener('fullscreenchange',syncFullscreen);
 function changeAudio(){
  muted=!muted;write('mute',+muted);audioUpdate();
  if(!muted&&mode!=='pause')audioStart()
@@ -1241,6 +1251,7 @@ const words=`냥새|Catly Bird|ニャンバード
 
 PLAY|Fly|飛ぶ
 언어|Language|言語
+전체 화면|Full screen|全画面
 비행 속도|Flight speed|飛行速度
 앱 다운로드|Get app|アプリ
 웹으로 플레이|Play online|ウェブ版
