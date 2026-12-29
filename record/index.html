@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b"><meta name="description" content="설치 없이 브라우저에서 화면을 녹화하고 저장하세요. 자회 화면녹화.">
+<title>자회 화면녹화</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#10131b;color:#eef1f8}*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,a,select,input{accent-color:#b7f56a}button,a,select{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b7f56a;outline-offset:5px}header{max-width:1180px;margin:auto;padding:30px 28px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:20px;letter-spacing:-1px}.brand i{display:inline-block;background:#b7f56a;width:15px;height:15px;border-radius:5px;margin-right:10px}header a{color:#a5adbf;text-decoration:none;font-size:14px}main{max-width:1124px;margin:40px auto;padding:0 28px}.eyebrow{font-size:12px;letter-spacing:3px;color:#b7f56a;font-weight:750}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;margin:15px 0}p{color:#a5adbf;line-height:1.8}.workspace{display:grid;grid-template-columns:1fr 300px;gap:20px;margin-top:34px}.viewer,.settings{border:1px solid #303643;border-radius:22px;background:#191e29;overflow:hidden}.viewer-head{padding:18px 22px;display:flex;justify-content:space-between;font-size:13px;color:#a5adbf;border-bottom:1px solid #303643}.status{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#7a8497}body[data-state=recording] .dot{background:#ff636d;animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.35}}.stage{aspect-ratio:16/10;position:relative;background:#121620;display:grid;place-items:center}.empty{text-align:center;padding:24px}.monitor{font-size:48px;color:#b7f56a;margin-bottom:14px}.empty strong{display:block;font-size:18px}.empty p{font-size:13px;margin:10px 0}video{width:100%;height:100%;position:absolute;object-fit:contain;background:#080a0f}.controls{padding:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.timer{font-variant-numeric:tabular-nums;font-family:monospace;font-size:22px;margin-right:auto}button,.download{border:1px solid #3c4556;border-radius:11px;padding:12px 17px;color:#eef1f8;background:#252d3c;cursor:pointer;font-weight:700;font-size:14px;text-decoration:none;display:inline-block}button:hover:not(:disabled){filter:brightness(1.15)}button:disabled{opacity:.4;cursor:not-allowed}.primary,.download{background:#b7f56a;color:#172211;border-color:#b7f56a}.stop{color:#ff939a}.settings{padding:25px}h2{font-size:16px;margin:0 0 25px}.field{display:block;font-size:13px;font-weight:650;margin-bottom:23px}.field select{display:block;width:100%;margin-top:10px;background:#111722;color:#eef1f8;border:1px solid #3c4556;border-radius:9px;padding:11px}.toggle{display:flex;align-items:center;justify-content:space-between;margin:24px 0 5px;font-size:14px}.toggle input{width:19px;height:19px}.hint{font-size:12px;color:#929db1;line-height:1.7;margin:5px 0}.privacy{border-top:1px solid #303643;margin-top:25px;padding-top:19px;font-size:12px;color:#b7f56a;line-height:1.8}#message{font-size:13px;min-height:25px;margin-top:16px;color:#c6cfde}#result{margin-top:18px;padding:22px;background:#1c2830;border:1px solid #38554c;border-radius:15px}#result p{font-size:13px;margin:0 0 15px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:45px 0}.step{font-size:13px;color:#a5adbf;line-height:1.8}.step b{color:#eef1f8;display:block;margin-bottom:6px}.step span{color:#b7f56a;margin-right:8px}footer{border-top:1px solid #292f3c;padding:24px 0;color:#707e95;font-size:12px}[hidden]{display:none!important}@media(max-width:800px){main{margin-top:20px}.workspace{grid-template-columns:1fr}.settings{padding:22px}.steps{grid-template-columns:1fr;gap:18px}.stage{aspect-ratio:16/10}.controls{padding:14px}header{padding:24px 28px}.timer{font-size:18px}button{padding:11px 13px}}
+</style>
+</head>
+<body data-state="idle">
+<header><div class="brand"><i></i>자회 화면녹화</div><a href="/">jahoe.win ↗</a></header>
+<main><div class="eyebrow">JAHOE SCREEN RECORDER</div><h1>지금 이 화면을, 그대로.</h1><p>설치 없이 가볍게 녹화하세요.<br>화면을 고르고 시작하면, 소중한 순간이 영상으로 남아요.</p>
+<div class="workspace"><section class="viewer" aria-label="녹화 미리보기"><div class="viewer-head"><span>미리보기</span><span class="status"><i class="dot"></i><span id="status">녹화 준비</span></span></div><div class="stage"><div class="empty" id="empty"><div class="monitor" aria-hidden="true">▣</div><strong>어떤 화면을 담아볼까요?</strong><p>시작 버튼을 누르면 화면, 창, 탭을 선택할 수 있어요.</p></div><video id="preview" autoplay muted playsinline hidden aria-label="화면 미리보기"></video></div><div class="controls"><output class="timer" id="timer" aria-label="녹화 시간">00:00:00</output><button class="primary" id="start">● 녹화 시작</button><button id="pause" disabled>일시정지</button><button class="stop" id="stop" disabled>■ 종료</button></div></section>
+<aside class="settings"><h2>녹화 설정</h2><label class="field">영상 품질<select id="quality"><option value="1080">1080p · 선명하게</option><option value="720">720p · 가볍게</option><option value="2160">4K · 더 세밀하게</option></select></label><label class="field">프레임<select id="fps"><option value="30">30 FPS · 기본</option><option value="60">60 FPS · 부드럽게</option></select></label><label class="toggle" for="system">공유 오디오<input id="system" type="checkbox" checked></label><p class="hint">선택 창에서도 오디오 공유를 켜주세요. 브라우저와 공유 대상에 따라 지원이 달라요.</p><label class="toggle" for="mic">마이크<input id="mic" type="checkbox"></label><p class="hint">내 목소리도 함께 녹음해요.</p><div class="privacy">↳ 내 화면은 내 브라우저 안에.<br>녹화 영상은 서버로 업로드되지 않아요.</div></aside></div>
+<div id="message" role="status" aria-live="polite">데스크톱 Chrome 또는 Edge 사용을 권장해요.</div><section id="result" hidden aria-label="완료된 녹화"><h2>녹화가 완성됐어요.</h2><p id="fileInfo"></p><a id="download" class="download">↓ 영상 다운로드</a></section>
+<div class="steps"><div class="step"><b><span>01</span>담고 싶은 화면 선택</b>전체 화면, 앱 창, 브라우저 탭 중 골라요.</div><div class="step"><b><span>02</span>내 페이스대로 녹화</b>잠깐 쉬어갈 땐 일시정지를 눌러요.</div><div class="step"><b><span>03</span>내 기기에 저장</b>종료 후 미리 보고 다운로드하세요.</div></div><footer>© 자회 · 화면을 기록하는 가장 가벼운 방법</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let recorder,screenStream,micStream,audioContext,mixedStream,chunks=[],resultUrl=null,tick,elapsed=0,segment=0,busy=false,recording=false,failed=false;
+const settings=['quality','fps','system','mic'];
+function message(text){$('message').textContent=text}
+function renderTime(){const ms=elapsed+(recording&&recorder?.state==='recording'?performance.now()-segment:0);const sec=Math.floor(ms/1000);$('timer').textContent=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function cleanup(){clearInterval(tick);for(const stream of [screenStream,micStream,mixedStream])stream?.getTracks().forEach(t=>t.stop());if(audioContext){audioContext.close().catch(()=>{});audioContext=null}screenStream=micStream=mixedStream=null}
+function idle(){recording=false;busy=false;document.body.dataset.state='idle';$('start').disabled=false;$('pause').disabled=true;$('stop').disabled=true;$('pause').textContent='일시정지';settings.forEach(id=>$(id).disabled=false)}
+function finish(){if(!recording)return;if(recorder.state==='recording')elapsed+=performance.now()-segment;recording=false;$('pause').disabled=true;$('stop').disabled=true;$('status').textContent='영상 저장 준비 중';document.body.dataset.state='saving';clearInterval(tick);renderTime();if(recorder.state!=='inactive')recorder.stop()}
+$('start').onclick=async()=>{
+ if(busy||recording)return;busy=true;$('start').disabled=true;settings.forEach(id=>$(id).disabled=true);
+ try{
+  const height=Number($('quality').value),fps=Number($('fps').value);
+  screenStream=await navigator.mediaDevices.getDisplayMedia({video:{height:{ideal:height},frameRate:{ideal:fps}},audio:$('system').checked});
+  if($('mic').checked){try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){throw new Error('마이크를 사용할 수 없어요. 권한과 연결을 확인하거나 마이크 옵션을 끄고 다시 시작해주세요.')}}
+  if(!screenStream.getVideoTracks().some(t=>t.readyState==='live'))throw new Error('화면 공유가 종료됐어요. 다시 선택해주세요.');
+  const audioTracks=[...screenStream.getAudioTracks(),...(micStream?.getAudioTracks()||[])];
+  mixedStream=new MediaStream(screenStream.getVideoTracks());
+  if(audioTracks.length){audioContext=new AudioContext();await audioContext.resume();const destination=audioContext.createMediaStreamDestination();for(const track of audioTracks)audioContext.createMediaStreamSource(new MediaStream([track])).connect(destination);destination.stream.getAudioTracks().forEach(t=>mixedStream.addTrack(t))}
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+  recorder=new MediaRecorder(mixedStream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:height>=2160?16000000:height>=1080?8000000:4000000});
+  chunks=[];failed=false;
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onerror=()=>{failed=true;message('녹화 중 오류가 발생했어요. 저장 가능한 영상이 있으면 아래에 표시돼요.');finish()};
+  recorder.onstop=()=>{
+   const type=recorder.mimeType||chunks[0]?.type||'video/webm';const blob=new Blob(chunks,{type});
+   cleanup();idle();$('preview').srcObject=null;
+   if(blob.size){if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);$('preview').src=resultUrl;$('preview').controls=true;$('preview').muted=false;$('preview').autoplay=false;$('preview').hidden=false;$('empty').hidden=true;
+    const ext=type.includes('mp4')?'mp4':'webm';const filename='자회-화면녹화-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;
+    $('download').href=resultUrl;$('download').download=filename;$('fileInfo').textContent=`${ext.toUpperCase()} · ${(blob.size/1024/1024).toFixed(1)} MB · 페이지를 닫기 전에 저장해주세요.`;$('result').hidden=false;$('status').textContent='녹화 완료';if(!failed)message('아래 다운로드 버튼으로 영상을 저장하세요. 다시 녹화해도 이전 영상은 새 녹화가 끝날 때까지 다운로드할 수 있어요.');
+   }else{$('preview').hidden=true;$('empty').hidden=false;$('status').textContent='녹화 준비';message('저장할 영상이 없어요. 조금 더 길게 녹화해주세요.')}
+   chunks=[];
+  };
+  $('preview').pause();$('preview').removeAttribute('src');$('preview').srcObject=screenStream;$('preview').muted=true;$('preview').controls=false;$('preview').hidden=false;$('empty').hidden=true;$('preview').play().catch(()=>{});
+  recorder.start(1000);recording=true;busy=false;elapsed=0;segment=performance.now();tick=setInterval(renderTime,250);renderTime();document.body.dataset.state='recording';$('status').textContent='녹화 중';$('pause').disabled=false;$('stop').disabled=false;
+  screenStream.getVideoTracks()[0].onended=finish;
+  message($('system').checked&&!screenStream.getAudioTracks().length?'녹화 중 · 공유 오디오가 제공되지 않아 화면'+(micStream?'과 마이크':'만')+'를 녹화해요.':'녹화 중 · 종료 버튼을 누르면 영상을 저장할 수 있어요.');
+ }catch(e){cleanup();idle();$('status').textContent='녹화 준비';message(e.name==='NotAllowedError'?'화면 선택이 취소되었거나 권한이 허용되지 않았어요. 다시 시작할 수 있어요.':e.message||'녹화를 시작할 수 없어요. 다시 시도해주세요.')}
+};
+$('pause').onclick=()=>{if(!recording)return;if(recorder.state==='recording'){elapsed+=performance.now()-segment;recorder.pause();document.body.dataset.state='paused';$('pause').textContent='계속 녹화';$('status').textContent='일시정지'}else if(recorder.state==='paused'){recorder.resume();segment=performance.now();document.body.dataset.state='recording';$('pause').textContent='일시정지';$('status').textContent='녹화 중'}renderTime()};
+$('stop').onclick=finish;
+window.addEventListener('beforeunload',e=>{if(recording||busy){e.preventDefault();e.returnValue=''}});
+if(!window.isSecureContext||!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder){$('start').disabled=true;message('이 환경에서는 화면녹화를 지원하지 않아요. HTTPS 주소에서 데스크톱 Chrome 또는 Edge로 열어주세요.');$('status').textContent='지원되지 않는 환경'}
+</script></body></html>
+
