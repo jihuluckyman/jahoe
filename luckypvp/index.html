@@ -61,7 +61,7 @@ function input(){let p=world.p[me],other=world.p[1-me],a=angle(p,other),held=Obj
 if(mouse&&!touch&&!keys.Space){let [x,y]=project(p.x,p.z,1);a=atan2((mouse[1]-y)/.68,mouse[0]-x)}
 return {x:joy[0]+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),z:joy[1]+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0),a,f:!!keys.Space||held.includes('fire'),m:!!keys.KeyE||held.includes('mine')}}
 function nearest(p){let d=999,j=-1;world.b.forEach((b,i)=>{if(!b.wait&&dist(p,b)<d){d=dist(p,b);j=i}});return [j,d]}
-function bot(){let [e,p]=world.p,[j,d]=nearest(p),seek=j>=0&&(p.id<0||dist(p,e)>10&&weapons[p.id].r<5),t=seek?world.b[j]:e,a=angle(p,t),far=dist(p,t),v=seek?+(far>1.2):far>6?1:far<3?-.5:0
+function bot(){let [e,p]=world.p,[j,d]=nearest(p),seek=j>=0&&(p.id<0||dist(p,e)>10&&weapons[p.id].r<3&&d<4),t=seek?world.b[j]:e,a=angle(p,t),far=dist(p,t),v=seek?+(far>1.2):far>4?1:far<2?-.5:0
 return {x:cos(a)*v-(seek?0:sin(a)*sin(T*2)),z:sin(a)*v+(seek?0:cos(a)*sin(T*2)),m:seek&&d<2.15,a:a+.23*sin(T*4),f:!seek&&!e.dead&&far<11}}
 function move(p,x,z){p.x=clamp(p.x+x,-11.6,11.6);p.z=clamp(p.z+z,-7.6,7.6)}
 function fx(p,col){world.fx.push({x:p.x,z:p.z,col,t:.36})}
@@ -209,18 +209,18 @@ c.on('open',()=>{if(!valid())return;if(isHost){c.send({rules});modal('친구가 
 c.on('data',d=>{if(!valid()||!d||typeof d!=='object')return
 if(isHost){
 if(!live&&d.ready){start('host');c.send({begin:true})}
-else if(live&&d.u){let {x,z,a,m,f}=d.u;if([x,z,a].every(Number.isFinite)){remote={x:clamp(x,-1,1),z:clamp(z,-1,1),a,m:!!m,f:!!f};lastInput=performance.now()}}}
+else if(live&&d.u){let {x,z,a,m,f}=d.u;if([x,z,a].every(Number.isFinite)){remote={x:clamp(x,-1,1),z:clamp(z,-1,1),a,m:!!m,f:!!f};lastInput=performance.now();if(document.hidden&&lastInput-prev>12)frame(lastInput,true)}}}
 else if(!live&&Array.isArray(d.rules)&&d.rules.length===9&&d.rules.every((v,i)=>Number.isInteger(v)&&v>=0&&v<opts[i].length-1)){rules=d.rules;modal('방 '+code,'<p>'+summary()+'</p><button class=gold onclick="this.disabled=true;conn.send({ready:true})">준비 완료</button>','나가기')}
 else if(d.begin&&!live)start('guest')
 else if(live&&d.g){let g=d.g;if(!Number.isFinite(g.time)||![-1,0,1,2].includes(g.end)||!Array.isArray(g.p)||g.p.length!==2||!Array.isArray(g.s)||!Array.isArray(g.b)||!Array.isArray(g.fx)||g.s.length>200||g.b.length>36||g.fx.length>300||!g.p.every(p=>p&&Number.isInteger(p.id)&&p.id>=-1&&p.id<670&&Number.isInteger(p.score))||!g.s.every(s=>s&&Number.isInteger(s.id)&&weapons[s.id]))return fail('경기 정보가 올바르지 않아요.');world=g}
 })}
 }catch{if(valid())fail('PeerJS를 불러오지 못했어요. 인터넷 연결을 확인하세요.')}}
 let prev=performance.now()
-function frame(now){let dt=min(.1,(now-prev)/1000);prev=now;T+=dt
+function frame(now,hidden=false){let dt=min(.1,(now-prev)/1000);prev=now;T+=dt
 if(live){let u=input()
 if(mode!=='guest'){if(now-lastInput>500)remote={};while(dt>0){let t=min(.016,dt);tick(t,u);dt-=t;if(world.end!==-1)break}}
 if(conn?.open&&(now-lastNet>32||world.end!==-1)){lastNet=now;if(world.end!==-1||!(conn.bufferSize>=3))conn.send(mode==='guest'?{u}:{g:world})}
 if(world.end!==-1){let {end,p}=world;live=false;session++;$('game').hidden=true;modal(end===2?'무승부':end===me?'승리!':'패배','<h2>'+p[me].score+' : '+p[1-me].score+'</h2>'+(mode==='bot'?'<button class=gold onclick="start(\'bot\')">한 판 더</button>':''),'홈으로')}}
-draw();requestAnimationFrame(frame)}
+if(!hidden){draw();requestAnimationFrame(frame)}}
 requestAnimationFrame(frame)
 </script></html>
